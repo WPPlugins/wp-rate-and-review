@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review-products
@@ -196,14 +196,10 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 	  			if(!$error){ 
 
 	  				$settings['wp_enable_rate_review'] = (!empty( $_POST['wp_enable_rate_review'])) ? sanitize_text_field( wp_unslash( $_POST['wp_enable_rate_review'] ) ) : '';
-
 	  				$settings['wphp_exclude_products'] = (!empty($_POST['wphp_exclude_products'])) ? (array)$_POST['wphp_exclude_products'] :array();
-
-
 	  				$settings['wp_pbar_bg_color'] = (!empty($_POST['wp_pbar_bg_color'])) ? sanitize_text_field( wp_unslash( $_POST['wp_pbar_bg_color'] ) ) : '';  
 	  				$settings['wp_pbar_fill_color'] = (!empty($_POST['wp_pbar_fill_color'])) ? sanitize_text_field( wp_unslash( $_POST['wp_pbar_fill_color'] ) ) : '';  
 	  				$settings['review_template'] = (!empty($_POST['review_template'])) ? sanitize_text_field( wp_unslash( $_POST['review_template'] ) ) : '';  
-	  				
 	  				$settings['wp_progress_bar_height'] = (!empty($_POST['wp_progress_bar_height'])) ? sanitize_text_field( wp_unslash( $_POST['wp_progress_bar_height'] ) ) : '';  
 	  				update_option('wcr_options_group',$settings);
 	  				$this->result['success'] = esc_html__('Settings Saved Successfully.','wp-rate-and-review-products');
@@ -320,32 +316,58 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 		    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
 		    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
 		    	$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:5; 
-
 		    	$selected_tempalte = (!empty($plugin_settings['review_template'])) ?$plugin_settings['review_template']:'singlecolor'; 
-
-
-		    	
 				$total_review_count = $product->get_review_count();
 				$rating_count = $product->get_rating_count();
 				$average      = $product->get_average_rating();
 				
 				$html='';
 				if($rating_count){ 
+
 					$average_percentage  = $average*20;
-
 					$complete_number= floor($average);
-
 					$html.='<div class="wcrrp_product_review_wrapper '.$selected_tempalte.' ">
 								<h1>'.esc_html__('Reviews & Ratings','wp-rate-and-review-products').'</h1>
-									<div class="wcrr_average_review_rating">
-										<div class="wcrr_total_avrage_rating"><span>'.$average.'</span><span class="wcrr_average_star"><strong class=wcrr_av_score'.$complete_number.' style="width:100%">1</strong></span></div>
+									<div class="wcrr_average_review_rating">';
+
+									if(($selected_tempalte=='multicolor_circle')){
+
+											$totalWidth = 284;
+											$new_width = ($average_percentage / 100) * $totalWidth;
+										$html.='<div class="star_rating_point">
+								            <span>'.$average.'</span>
+								            <svg viewBox="0 0 100 100">
+								                <circle cx="50" cy="50" r="45" id="gray"></circle>
+								                <circle cx="50" cy="50" r="45" id="circle_fill" class="c_fill" style="stroke-dasharray: '.$new_width.', 284;"></circle>
+								            </svg>
+								        </div>
+
+								        <div class="prd_ratings"><span class="star"><span style="width:'.$average_percentage.'px"></span></span></div></div>';
+
+									}else{
+
+
+										$html.='<div class="wcrr_total_avrage_rating">
+											<span>'.$average.'</span>
+											<span class="wcrr_average_star">
+												<strong class=wcrr_av_score'.$selected_tempaltecomplete_number.' style="width:100%">1</strong>
+											</span>
+										</div>
 										<div class="wcrr_rating_review_summary">
 											<span>'.$rating_count.' Ratings</span>
 											<span> & </span>
 											<span>'.$total_review_count.' Reviews</span>
 										</div>
-									</div>
-									<div class="wcrr_total_review_rating">';
+									</div>';
+
+
+									}
+
+
+
+
+
+									$html.='<div class="wcrr_total_review_rating">';
 									for ($i=5; $i >= 1; $i--) { 
 										$no_of_ratings_for_star = $this->wcrr_get_number_ratings($i,$product_id);
 										$html.='<div class="wcrr_rating_wrapper rating_number'.$i.'"><em>'.$i.' </em>';

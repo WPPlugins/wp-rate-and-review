@@ -1,13 +1,10 @@
-		<?php 
-			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
-	    	
-	    	$wp_enable_rate_review = (!empty($plugin_settings['wp_enable_rate_review'])) ?'checked':''; 
-	    	
-	    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
-	    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
-	    	
-	    	$wp_selected_template = (!empty($plugin_settings['review_template'])) ?$plugin_settings['review_template']:'singlecolor'; 
-	    	$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:5; 
+<?php 
+$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
+$wp_enable_rate_review = (!empty($plugin_settings['wp_enable_rate_review'])) ?'checked':''; 
+$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
+$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
+$wp_selected_template = (!empty($plugin_settings['review_template'])) ?$plugin_settings['review_template']:'singlecolor'; 
+$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:5; 
 
 ?>
 
@@ -53,6 +50,10 @@
 							    			<div class="wpic-cd-4" data-tempname="multicolor">
 							    				<img src="<?php echo $images_path;  ?>multicolor21.jpg" >
 							    				<span><?php echo esc_html__('Multi Color','wp-rate-and-review-products');    ?></span>
+							    			</div>
+							    			<div class="wpic-cd-4" data-tempname="multicolor_circle">
+							    				<img src="<?php echo $images_path;  ?>multicolor_with_circle.jpg" >
+							    				<span><?php echo esc_html__('Multi Color With Circle','wp-rate-and-review-products');    ?></span>
 							    			</div>
 							    			
 							    		</div>

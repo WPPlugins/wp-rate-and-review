@@ -1578,6 +1578,7 @@ cursor: pointer;
     background: rgba(30, 140, 190,.4);
         z-index: 999;
         bottom: 0;
+        display: none;
 
 }
 .wpic-cd-4.slick-slide.slick-current.slick-active.check:after {
@@ -1600,4 +1601,5 @@ position: absolute;
     color: #000000;
     font-size: 20px;
     font-weight: bold;
+    display: none;
 }
