@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review-products
@@ -20,7 +20,40 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 		public $result = array();
 
 		function __construct(){
-			$this->wcrr_setup_plugin();
+
+
+			$check_wooEnable = $this->wcrr_check_woo_enable();
+
+			if($check_wooEnable){
+				$this->wcrr_setup_plugin();
+			}else{
+				add_action( 'admin_notices', array( $this, 'wcrr_required_woocommerce' ) );
+			}
+		}
+
+		function wcrr_check_woo_enable(){
+
+			$enable= false;
+
+			$enable = in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins' ) );
+			if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+				require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
+			}
+
+			if(is_multisite()){
+				$enable = (is_plugin_active_for_network( 'woocommerce/woocommerce.php' ) ) ? true : false;
+			}
+			return $enable;
+
+		}
+
+		function wcrr_required_woocommerce(){
+
+			?>
+				<div class="notice notice-error">
+				<p><?php esc_html_e( 'WooCommerce is required for WP Rate and Review  plugin. Please install and configure woocommerce first.', 'wp-rate-and-review-products' ); ?></p>
+				</div>
+			<?php
 		}
 
 		function wcrr_setup_plugin(){
@@ -97,6 +130,9 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 	  				$settings['wp_enable_number_rating'] = (!empty( $_POST['wp_enable_number_rating'])) ? sanitize_text_field( wp_unslash( $_POST['wp_enable_number_rating'] ) ) : '';
 	  				$settings['wp_enable_progress_bar'] = (!empty( $_POST['wp_enable_progress_bar'])) ? sanitize_text_field( wp_unslash( $_POST['wp_enable_progress_bar'] ) ) : '';
 
+	  				$settings['wphp_exclude_products'] = (!empty($_POST['wphp_exclude_products'])) ? (array)$_POST['wphp_exclude_products'] :array();
+
+
 	  				$settings['wp_pbar_bg_color'] = (!empty($_POST['wp_pbar_bg_color'])) ? sanitize_text_field( wp_unslash( $_POST['wp_pbar_bg_color'] ) ) : '';  
 	  				$settings['wp_pbar_fill_color'] = (!empty($_POST['wp_pbar_fill_color'])) ? sanitize_text_field( wp_unslash( $_POST['wp_pbar_fill_color'] ) ) : '';  
 	  				update_option('wcr_options_group',$settings);
@@ -110,12 +146,11 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 
 	   	 if($hook=='toplevel_page_wp_rate_overview' || $hook=='wp-rate-and-review_page_wcr_rate_review_settings'){
 
-
 	   			wp_enqueue_style( 'wp-color-picker' ); 
 	   			wp_enqueue_scripts( 'wp-color-picker' ); 
 				wp_enqueue_style( 'wpic-admin-css', plugin_dir_url( __FILE__ ).'/assets/css/wpic-admin.css');
-				wp_enqueue_style( 'select2-css', plugin_dir_url( __FILE__ ).'/assets/css//select2.css');
-				wp_enqueue_script( 'select2-full-js', plugin_dir_url( __FILE__ ).'/assets/js/select2.full.js');
+				wp_enqueue_style( 'select2-min-css', plugin_dir_url( __FILE__ ).'/assets/css/select2.min.css');
+				wp_enqueue_script( 'select2-min-js', plugin_dir_url( __FILE__ ).'/assets/js/select2.min.js');
 				wp_enqueue_script( 'wpic-admin-js', plugin_dir_url( __FILE__ ).'/assets/js/wpic-admin.js',array( 'wp-color-picker' ), false, true);
 
 	   	 } 
@@ -234,6 +269,43 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 							    	</div>
 					    		</div>
 					    	</div>	
+
+					    	<div class="wpic-group">
+					    		<div class="wpic-row"> 
+					    			<div class="wpic-cd-4">
+							    		<div class="wpic-label">
+							    			<label><?php echo esc_html__('Exclude Products to show summary','wp-rate-and-review-products'); ?> </label>
+							    		</div>
+							    	</div>
+							    	<div class="wpic-cd-4">
+							    		<select name="wphp_exclude_products[]" class="wpic_select2 wpic-form-control" multiple="multiple">
+							    		<?php 
+							    		$next_args = array(
+								                'post_type' => 'product',
+								                'post_status' => 'publish',
+								                'posts_per_page'=>-1,
+								                'order'=>'DESC',
+								                'orderby'=>'ID',
+								                );
+										$next_the_query = new WP_Query( $next_args );
+										if ( $next_the_query->have_posts() ) {
+										    while ( $next_the_query->have_posts() ) {
+										        $next_the_query->the_post();
+										        $id =  $next_the_query->post->ID;
+										        $title = get_the_title($id);
+										        $title = substr($title, 0, 40);
+										        $selected = (in_array($id, $plugin_settings['wphp_exclude_products']))?'selected': ''; ?>
+										        <option <?php echo $selected; ?> value="<?php echo $id; ?>"><?php echo $title; ?></option>
+										        <?php
+										    }
+										}
+										wp_reset_postdata(); ?> 
+							    		</select>
+							    	</div>
+					    		</div>
+				    	</div>
+
+
 							<input type="hidden" name="wcr_nonce" value="<?php echo wp_create_nonce("wcr"); ?>"/>
 							<input type="submit" name="setting-name" class="button button-primary button-large" value="Save" />
 					    </form>
@@ -268,21 +340,26 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 				global $product,$post;
 				$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
 
-				 if(empty($plugin_settings['wp_enable_rate_review']))
+				if(empty($plugin_settings['wp_enable_rate_review']))
 				 	return;
 
-		    	$wp_enable_progress_bar = (!empty($plugin_settings['wp_enable_progress_bar'])) ?true:false; 
-		    	$wp_enable_number_rating = (!empty($plugin_settings['wp_enable_number_rating'])) ?true:false; 
-		    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
-		    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
-		    	
-		    	if(!($wp_enable_progress_bar) && !($wp_enable_number_rating) )
+				if(!($wp_enable_progress_bar) && !($wp_enable_number_rating) )
 		    		return;
 
 				$is_product_single = ($post->post_type =='product' && is_single()) ? true : false;
 
 				if(!$is_product_single)
 					return;
+
+			   if(!empty($plugin_settings['wphp_exclude_products']) &&  in_array($post->ID, $plugin_settings['wphp_exclude_products']))	
+			   	  return;
+
+
+		    	$wp_enable_progress_bar = (!empty($plugin_settings['wp_enable_progress_bar'])) ? true:false; 
+		    	$wp_enable_number_rating = (!empty($plugin_settings['wp_enable_number_rating'])) ? true:false; 
+		    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
+		    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
+		    	
 
 				$total_review_count = $product->get_review_count();
 				$rating_count = $product->get_rating_count();
