@@ -2,11 +2,11 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review-products
- * WC tested up to: 3.4
+ * WC tested up to: 4.4.1
  * WC requires at least: 2.6
  * @package wp-rate-and-review-products
  */
