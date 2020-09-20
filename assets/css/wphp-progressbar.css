@@ -1,0 +1,37 @@
+.wcrr_total_review_rating {
+    float: left;
+    width: 70%;
+    display: block;
+}
+
+.wcrr_average_review_rating {
+    width: 28%;
+    float: left;
+    display: block;
+    text-align: center;
+    margin-right: 2%;
+}
+
+
+.wcrr_rating_wrapper em{
+    float: left;
+    display: inline-block;
+    width: 10%;
+}
+
+.wcrr_rating_wrapper .w3-light-grey{
+    float: left;
+    display: inline;
+    width: 80%;
+    margin-top: 13px;
+}
+.wcrr_rating_wrapper span{
+	float: right;
+	width: 10%;
+	display: inline;
+	text-align: center;
+}
+
+.w3-grey{
+	height:5px;
+}

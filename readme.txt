@@ -1,0 +1,45 @@
+=== WP Rate And Review ===
+Contributors: krishna121
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
+Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
+Requires at least: 5.2
+Stable tag: 1.0.0
+Requires PHP: 5.6
+Tested up to: 5.2
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ 
+
+== Description ==
+
+ WP Rate And Review show your rating and review with progress bar on product details page. You could control componments from plugin settings page. 
+
+== Features ==
+ 
+*   Show progress bar ratings in review tab on product details page.
+*   Enable/Disable progress bar.
+*   Show number of ratings for each rating points. You could enable/disable from plugin settings page.
+*   Show rate and review summary including to average rating of product.
+*   Show total number of submitted reviews.
+*   Show total number of submitted ratings.
+*   Progress bar colors manageable from plugin settings.
+ 
+== Installation ==
+   
+1. Log-in to your WordPress admin panel. 
+2. Go to plugins and click on Add New button.
+3. Upload plugin's Zip file from your PC and activate plugin.
+4. Now You could see "WP Rate And Review" into dashboard menu.
+
+== Screenshots ==
+
+1. WP Rate And Review Backend Settings
+2. WP Rate And Review Progress Bar
+3. WP Rate And Review Progress Bar on Products details page
+
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial version
+ 
