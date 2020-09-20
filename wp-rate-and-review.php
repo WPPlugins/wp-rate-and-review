@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review-products
@@ -339,6 +339,9 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 
 				global $product,$post;
 				$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
+				$wp_enable_progress_bar = (!empty($plugin_settings['wp_enable_progress_bar'])) ? true:false; 
+		    	$wp_enable_number_rating = (!empty($plugin_settings['wp_enable_number_rating'])) ? true:false; 
+
 
 				if(empty($plugin_settings['wp_enable_rate_review']))
 				 	return;
@@ -351,12 +354,10 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 				if(!$is_product_single)
 					return;
 
-			   if(!empty($plugin_settings['wphp_exclude_products']) &&  in_array($post->ID, $plugin_settings['wphp_exclude_products']))	
+			   if(!empty($plugin_settings['wphp_exclude_products']) && in_array($post->ID, $plugin_settings['wphp_exclude_products']))	
 			   	  return;
 
 
-		    	$wp_enable_progress_bar = (!empty($plugin_settings['wp_enable_progress_bar'])) ? true:false; 
-		    	$wp_enable_number_rating = (!empty($plugin_settings['wp_enable_number_rating'])) ? true:false; 
 		    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
 		    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
 		    	

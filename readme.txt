@@ -3,7 +3,7 @@ Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 5.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 5.6
 Tested up to: 5.2
 License: GPLv2 or later
@@ -40,6 +40,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Changelog ==
 
+= 1.0.2 =
+* fixed summary show.
 
 = 1.0.1 =
 * Auto disable plugin if woocommerce not installed.
