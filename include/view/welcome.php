@@ -1,7 +1,7 @@
 <div class="wrap about-wrap">
 	<h1><?php esc_html_e('Welcome to WP Rate And Review','wp-rate-and-review-products'); ?></h1>
 	<div class="about-text"><?php esc_html_e('Thank you for Installing!','wp-rate-and-review-products');?></div>
-	<div class="wphp-badge"><?php esc_html_e('Version 1.0.0','wp-rate-and-review-products');?></div>
+	<div class="wphp-badge"><?php esc_html_e('Version 1.0.3','wp-rate-and-review-products');?></div>
 	<div class="wphp_container">
 		<div class="wphp_plugin_features">
 			<h2><?php esc_html_e("Plugin's Features",'wp-rate-and-review-products');?></h2>
@@ -10,6 +10,10 @@
 				<li><?php esc_html_e('Number of Ratings :- You could show number ratings for each rating points.','wp-rate-and-review-products');?></li>
 				<li><?php esc_html_e('Rate And Review Summary :- You could show rate and review summary including to average rating of product','wp-rate-and-review-products');?></li>
 				<li><?php esc_html_e('Progress Bar Color Manageable :- You could manage progress bar colors from plugin settings according to your theme layout.','wp-rate-and-review-products');?></li>
+				<li><?php esc_html_e('Plugin Auto disable if woocommerce not installed.','wp-rate-and-review-products');?></li>
+				
+				<li><?php esc_html_e('Use Shortcode :- You could use shortcode [wp_rate_review product_id="product_ID"] to show reivew and rating summary on any page/post.','wp-rate-and-review-products');?></li>
+
 			</ul>
 		<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 			<input type="hidden" name="cmd" value="_s-xclick">

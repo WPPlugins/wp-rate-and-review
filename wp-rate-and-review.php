@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review-products
@@ -21,9 +21,7 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 
 		function __construct(){
 
-
 			$check_wooEnable = $this->wcrr_check_woo_enable();
-
 			if($check_wooEnable){
 				$this->wcrr_setup_plugin();
 			}else{
@@ -34,7 +32,6 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 		function wcrr_check_woo_enable(){
 
 			$enable= false;
-
 			$enable = in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins' ) );
 			if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
 				require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
@@ -66,14 +63,11 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 			
 		}
 
-
 		function wcrr_frontend_hook(){
 			add_filter( 'comments_template', array( $this, 'wcrr_enhance_review_rating' ) );
 		    add_action( 'wp_enqueue_scripts', array($this,'wcrr_theme_name_scripts' ));
-
+		    add_shortcode('wp_rate_review', array($this,'wcrr_review_markup_via_shortcode'));
 		}
-
-
 
 		function wcrr_backend_hook(){
 			add_action( 'admin_menu', array($this,'wcrr_plugin_menu' ));
@@ -156,7 +150,6 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 	   	 } 
 
 		}
-
 
 		function wcrr_plugin_overview(){
 			ob_start();
@@ -317,9 +310,25 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 			echo $plugin_setting_markup;
 		}
 
-		function wcrr_get_number_ratings($rating_number){
+		function wcrr_review_markup_via_shortcode($atts){
+			$html='';
 
-			global $wpdb,$product;
+			$atts = shortcode_atts( array(
+					'product_id' => '',
+				), $atts );
+
+			$product_id = isset($atts['product_id']) ? $atts['product_id'] : null;
+
+			if($product_id){
+				$html=$this->wcrr_prepare_review_markup($product_id);
+			}
+			return $html;
+		}
+
+		function wcrr_get_number_ratings($rating_number,$product_id){
+
+			global $wpdb;
+
 			$no_of_ratings = $wpdb->get_var(
 				$wpdb->prepare(
 				
@@ -329,19 +338,18 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 				AND comment_post_ID = %d
 				AND comment_approved = '1'
 				AND meta_value = %d
-			", $product->get_id(),$rating_number)
+			", $product_id,$rating_number)
 			);
 
 			return $no_of_ratings;
 		}
-		
-		function wcrr_enhance_review_rating($html){
 
-				global $product,$post;
+
+		function wcrr_prepare_review_markup($product_id){
+
 				$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
 				$wp_enable_progress_bar = (!empty($plugin_settings['wp_enable_progress_bar'])) ? true:false; 
 		    	$wp_enable_number_rating = (!empty($plugin_settings['wp_enable_number_rating'])) ? true:false; 
-
 
 				if(empty($plugin_settings['wp_enable_rate_review']))
 				 	return;
@@ -349,58 +357,61 @@ if ( ! class_exists('WCRR_Rate_Review') ) {
 				if(!($wp_enable_progress_bar) && !($wp_enable_number_rating) )
 		    		return;
 
+
+			   if(!empty($plugin_settings['wphp_exclude_products']) && in_array($post->ID, $plugin_settings['wphp_exclude_products']))	
+			   	  return;
+
+			   	$product = new WC_Product($product_id);
+
+		    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
+		    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
+		    	
+				$total_review_count = $product->get_review_count();
+				$rating_count = $product->get_rating_count();
+				$average      = $product->get_average_rating();
+
+
+				$html='';
+				if($rating_count){ 
+					$html.='<div class="wcrrp_product_review_wrapper">
+								<h1>'.esc_html__('Ratings & Reviews','wp-rate-and-review-products').'</h1>
+									<div class="wcrr_average_review_rating">
+										<div>'.$average.'</div>
+										<span>'.$rating_count.' Ratings</span>
+										<span> & </span>
+										<span>'.$total_review_count.' Reviews</span>
+									</div>
+									<div class="wcrr_total_review_rating">';
+									for ($i=5; $i >= 1; $i--) { 
+										$no_of_ratings_for_star = $this->wcrr_get_number_ratings($i,$product_id);
+										$html.='<div class="wcrr_rating_wrapper"><em>'.$i.esc_html__(' *','wp-rate-and-review-products').' </em>';
+										$width = ($no_of_ratings_for_star/$rating_count)*100;
+										if($wp_enable_progress_bar){ 
+											$html.='<div class="w3-light-grey">
+											  <div class="w3-grey" style="width:'.$width.'%"></div>
+											</div>';
+										}
+										if($wp_enable_number_rating){
+											$html.='<span class="no_of_ratings_for_star">'.$no_of_ratings_for_star.'</span>';
+
+										} 
+										$html.='</div><br>';
+									}
+					$html.='</div></div>';
+				}
+				return $html;
+		}
+		
+		function wcrr_enhance_review_rating($html){
+
+				global $product,$post;
+
 				$is_product_single = ($post->post_type =='product' && is_single()) ? true : false;
 
 				if(!$is_product_single)
 					return;
 
-			   if(!empty($plugin_settings['wphp_exclude_products']) && in_array($post->ID, $plugin_settings['wphp_exclude_products']))	
-			   	  return;
-
-
-		    	$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
-		    	$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
-		    	
-
-				$total_review_count = $product->get_review_count();
-				$rating_count = $product->get_rating_count();
-				$average      = $product->get_average_rating();
-				$no_of_ratings_for_one_star = $this->wcrr_get_number_ratings(1);
-				$no_of_ratings_for_two_stars = $this->wcrr_get_number_ratings(2);
-				$no_of_ratings_for_three_stars = $this->wcrr_get_number_ratings(3);
-				$no_of_ratings_for_four_stars = $this->wcrr_get_number_ratings(4);
-				$no_of_ratings_for_five_stars = $this->wcrr_get_number_ratings(5);
-
-				if($rating_count){ 
-				$html='';
-				$html.='<div class="wcrrp_product_review_wrapper">
-							<h1>'.esc_html__('Ratings & Reviews','wp-rate-and-review-products').'</h1>
-								<div class="wcrr_average_review_rating">
-									<div>'.$average.'</div>
-									<span>'.$rating_count.' Ratings</span>
-									<span> & </span>
-									<span>'.$total_review_count.' Reviews</span>
-								</div>
-								<div class="wcrr_total_review_rating">';
-								for ($i=5; $i >= 1; $i--) { 
-									$no_of_ratings_for_star = $this->wcrr_get_number_ratings($i);
-									$html.='<div class="wcrr_rating_wrapper"><em>'.$i.esc_html__(' *','wp-rate-and-review-products').' </em>';
-									$width = ($no_of_ratings_for_star/$rating_count)*100;
-									if($wp_enable_progress_bar){ 
-										$html.='<div class="w3-light-grey">
-										  <div class="w3-grey" style="width:'.$width.'%"></div>
-										</div>';
-									}
-									if($wp_enable_number_rating){
-										$html.='<span class="no_of_ratings_for_star">'.$no_of_ratings_for_star.'</span>';
-
-									} 
-									$html.='</div><br>';
-								}
-				$html.='</div></div>';
-				echo $html;
-
-				}
+				echo do_shortcode('[wp_rate_review product_id="'.$post->ID.'"]');
 
 		}
 
