@@ -3,7 +3,7 @@ Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 5.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 5.6
 Tested up to: 5.2
 License: GPLv2 or later
@@ -24,6 +24,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 *   Show total number of submitted ratings.
 *   Progress bar colors manageable from plugin settings.
 *   You could use shortcode [wp_rate_review product_id="product_ID"] to show reivew and rating summary on any page/post.
+
  
 == Installation ==
    
@@ -40,6 +41,11 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 
 == Changelog ==
+
+= 1.0.4 =
+* Added multiple review template
+* Added multiple color progress bar
+* Added colorfull star icon 
 
 = 1.0.3 =
 * Show product review summary using shortcode.

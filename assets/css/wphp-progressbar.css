@@ -1,3 +1,14 @@
+@font-face {
+  font-family: 'star';
+  src: url("../../../../plugins/woocommerce/assets/fonts/star.eot");
+  src: url("../../../../plugins/woocommerce/assets/fonts/star.eot?#iefix") format("embedded-opentype"),
+   url("../../../../plugins/woocommerce/assets/fonts/star.woff") format("woff"),
+    url("../../../../../plugins/woocommerce/assets/fonts/star.ttf") format("truetype"), 
+  url("../../../../plugins/woocommerce/assets/fonts/star.svg#star") format("svg");
+  font-weight: normal;
+  font-style: normal; }
+
+
 .wcrr_total_review_rating {
     float: left;
     width: 70%;
@@ -12,20 +23,25 @@
     margin-right: 2%;
 }
 
+.wcrrp_product_review_wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
 
 .wcrr_rating_wrapper em{
     float: left;
     display: inline-block;
-    width: 10%;
+    width: 5%;
 }
 
 .wcrr_rating_wrapper .w3-light-grey{
     float: left;
     display: inline;
-    width: 80%;
+    width: 75%;
     margin-top: 13px;
 }
-.wcrr_rating_wrapper span{
+.wcrr_rating_wrapper .no_of_ratings_for_star{
 	float: right;
 	width: 10%;
 	display: inline;
@@ -35,3 +51,147 @@
 .w3-grey{
 	height:5px;
 }
+
+.wcrr_total_avrage_rating {
+    position: relative;
+}
+.wcrr_rating_wrapper {
+    width: 100%;
+    float: left;
+    clear: both;
+}
+  .wcrr_average_star {
+    overflow: hidden;
+    position: absolute;
+    height: 1.618em;
+    line-height: 1.618;
+    font-size: 1em;
+    width: 19px;
+    font-family: 'star';
+    font-weight: 400;
+        margin-left: 5px;
+   }
+   .wcrr_rating_wrapper .wcrr_average_star{
+     position: relative;
+   }
+
+  .wcrr_average_star::before {
+     opacity: .70;
+    float: left;
+    top: 0;
+    left: 0;
+    position: absolute;
+      content: '\53';
+  }
+  .wcrr_rating_wrapper .wcrr_average_star::before{
+        top: -2px;
+            color: #96588a;
+    opacity: 1;
+
+  }
+.wcrr_average_star strong {
+
+    overflow: hidden;
+    float: left;
+    top: 0;
+    left: 0;
+    position: absolute;
+    padding-top: 1.5em;
+}
+
+.wcrr_average_star strong:before {
+    content: '\53';
+    top: 0;
+    position: absolute;
+    left: 0;
+    color: #96588a;
+}
+
+/*
+.wcrr-star-rating {
+  overflow: hidden;
+  position: relative;
+  height: 1.618em;
+  line-height: 1.618;
+  font-size: 1em;
+  width: 18px;
+  height: 22px;
+  font-family: 'star';
+  font-weight: 400; 
+  display: inline-block;
+}
+  .wcrr-star-rating::before {
+    content: '\53';
+    opacity: 0.25;
+    float: left;
+    top: 0;
+    left: 0;
+    position: absolute; 
+}
+  .wcrr-star-rating span {
+    overflow: hidden;
+    float: left;
+    top: 0;
+    left: 0;
+    position: absolute;
+    padding-top: 1.5em; }
+  .wcrr-star-rating span::before {
+    content: '\53';
+    top: 0;
+    position: absolute;
+    left: 0;
+    color: #2c2d33; }
+
+p.wcrrstars {
+  display: inline-block;
+  margin: 0; 
+}
+  p.wcrrstars a {
+    position: relative;
+    height: 1em;
+    width: 1em;
+    text-indent: -999em;
+    display: inline-block;
+    text-decoration: none;
+    margin-right: 1px;
+    font-weight: 400; 
+}
+    p.wcrrstars a::before {
+      display: block;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 1em;
+      height: 1em;
+      line-height: 1;
+      font-family: 'star';
+      content: '\53';
+      color: #43454b;
+      text-indent: 0;
+      opacity: 0.25;
+      }
+
+      p.wcrrstars a:focus{
+        outline: none;
+      }
+    p.wcrrstars a:hover ~ a::before {
+      content: '\53';
+      color: #43454b;
+      opacity: 0.25; }
+  p.wcrrstars:hover a::before {
+    content: '\53';
+    color: #96588a;
+    opacity: 1; }
+  p.wcrrstars.selected a.active::before {
+    content: '\53';
+    color: #96588a;
+    opacity: 1; }
+  p.wcrrstars.selected a.active ~ a::before {
+    content: '\53';
+    color: #43454b;
+    opacity: 0.25; }
+  p.wcrrstars.selected a:not(.active)::before {
+    content: '\53';
+    color: #96588a;
+    opacity: 1; }*/
+

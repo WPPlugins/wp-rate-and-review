@@ -1,8 +1,4 @@
-*{
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
-}
+
 
 .wpic_plugin_setting{ 
 	margin: 0 auto;
@@ -1548,14 +1544,14 @@ select[multiple].input-lg {
 .wpic-group .select2-container--default .select2-selection--multiple .select2-selection__choice {
     background-color: #1e8cbe;
     border: 1px solid #aaa;
-    border-radius: 4px;
+    border-radius: 0px;
     cursor: default;
     float: left;
     margin-right: 5px;
     margin-top: 5px;
     padding: 0 5px;
     color: #ffffff;
-    padding: 3px 5px;
+    padding: 3px 6px;
     line-height: 14px;
     margin-bottom: 2px;
     padding-bottom: 6px;
@@ -1563,4 +1559,45 @@ select[multiple].input-lg {
 
 #adminmenu .wp-has-current-submenu .wp-submenu{
   margin-left: 0;
+}
+
+.wpic-template-items .slick-slide img{
+  min-height: 150px;
+  height: 150px;
+}
+
+.wpic-template-items.slick-slider{
+cursor: pointer;
+}
+
+.wpic-cd-4.slick-slide.slick-current.slick-active.check:before {
+    position: absolute;
+    width: 100%;
+    height: 25%;
+    content: "";
+    background: rgba(30, 140, 190,.4);
+        z-index: 999;
+        bottom: 0;
+
+}
+.wpic-cd-4.slick-slide.slick-current.slick-active.check:after {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url('../images/iconfinder_15_Tick_16x16_173960.png');
+    margin: 0 auto;
+    text-align: center;
+    bottom: 4px;
+    right: 20px;
+    z-index: 999;
+}
+.wpic-template-items.slick-slider span{
+position: absolute;
+    z-index: 9999999;
+    bottom: 5px;
+    left: 29px;
+    color: #000000;
+    font-size: 20px;
+    font-weight: bold;
 }
