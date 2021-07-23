@@ -11,14 +11,14 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 
 <div class="wpic_plugin_setting">
 			  		<div class="wpic_setting_container">
-				    	<h2 class="wpic-plugin-header"> <?php echo esc_html__('WP Rate And Review Settings','wp-rate-and-review-products'); ?> </h2>
+				    	<h2 class="wpic-plugin-header"> <?php echo esc_html__('WP Rate And Review Settings','wp-rate-and-review'); ?> </h2>
 					    <form method="post" action="" id="wcr_plugin_settting">
-					    	
+					    	<input type="hidden" name="action" value="rating-form">
 					    	<div class="wpic-group">
 					    		<div class="wpic-row"> 
 					    			<div class="wpic-cd-4">
 							    		<div class="wpic-label">
-							    			<label for="enable_disable"><?php echo esc_html__('Enable','wp-rate-and-review-products'); ?></label>
+							    			<label for="enable_disable"><?php echo esc_html__('Enable','wp-rate-and-review'); ?></label>
 							    		</div>
 							    	</div>
 							    	<div class="wpic-cd-8">
@@ -35,7 +35,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 					    		<div class="wpic-row"> 
 					    			<div class="wpic-cd-4">
 							    		<div class="wpic-label">
-							    			<label for="enable_disable"><?php echo esc_html__('Choose Template','wp-rate-and-review-products'); ?></label>
+							    			<label for="enable_disable"><?php echo esc_html__('Choose Template','wp-rate-and-review'); ?></label>
 							    		</div>
 							    	</div>
 							    	<div class="wpic-cd-6">
@@ -45,15 +45,15 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 							    			 ?>
 							    			<div class="wpic-cd-4" data-tempname="singlecolor" >
 							    				<img src="<?php echo $images_path;  ?>default2.jpg" >
-							    				<span><?php echo esc_html__('Single Color','wp-rate-and-review-products');  ?></span>
+							    				<span><?php echo esc_html__('Single Color','wp-rate-and-review');  ?></span>
 							    			</div>
 							    			<div class="wpic-cd-4" data-tempname="multicolor">
 							    				<img src="<?php echo $images_path;  ?>multicolor21.jpg" >
-							    				<span><?php echo esc_html__('Multi Color','wp-rate-and-review-products');    ?></span>
+							    				<span><?php echo esc_html__('Multi Color','wp-rate-and-review');    ?></span>
 							    			</div>
 							    			<div class="wpic-cd-4" data-tempname="multicolor_circle">
 							    				<img src="<?php echo $images_path;  ?>multicolor_with_circle.jpg" >
-							    				<span><?php echo esc_html__('Multi Color With Circle','wp-rate-and-review-products');    ?></span>
+							    				<span><?php echo esc_html__('Multi Color With Circle','wp-rate-and-review');    ?></span>
 							    			</div>
 							    			
 							    		</div>
@@ -66,12 +66,11 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 					    		<div class="wpic-row"> 
 					    			<div class="wpic-cd-4">
 							    		<div class="wpic-label">
-							    			<label for="enable_disable"><?php echo esc_html__('Progress Bar Height','wp-rate-and-review-products'); ?></label>
+							    			<label for="enable_disable"><?php echo esc_html__('Progress Bar Height','wp-rate-and-review'); ?></label>
 							    		</div>
 							    	</div>
 							    	<div class="wpic-cd-4">
 										<input type="number" name="wp_progress_bar_height" class="wpic-form-control" value="<?php echo $wp_progress_bar_height; ?>">
-										<span class="desc"><?php echo esc_html__('Please enter only number','wp-rate-and-review-products');    ?></span>
 							    	</div>
 					    		</div>
 					    	</div>
@@ -80,7 +79,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 					    		<div class="wpic-row"> 
 					    			<div class="wpic-cd-4">
 							    		<div class="wpic-label">
-							    			<label><?php echo esc_html__('Exclude Products to show summary','wp-rate-and-review-products'); ?> </label>
+							    			<label><?php echo esc_html__('Exclude Products to show summary','wp-rate-and-review'); ?> </label>
 							    		</div>
 							    	</div>
 							    	<div class="wpic-cd-4">
@@ -115,7 +114,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 					    		<div class="wpic-row"> 
 					    			<div class="wpic-cd-4">
 							    		<div class="wpic-label">
-							    			<label for="enable_disable"><?php echo esc_html__('Progress Bar Background Color ','wp-rate-and-review-products'); ?></label>
+							    			<label for="enable_disable"><?php echo esc_html__('Progress Bar Background Color ','wp-rate-and-review'); ?></label>
 							    		</div>
 							    	</div>
 							    	<div class="wpic-cd-8">
@@ -131,7 +130,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 					    		<div class="wpic-row"> 
 					    			<div class="wpic-cd-4">
 							    		<div class="wpic-label">
-							    			<label for="enable_disable"><?php echo esc_html__('Progress Bar Fill Color ','wp-rate-and-review-products'); ?></label>
+							    			<label for="enable_disable"><?php echo esc_html__('Progress Bar Fill Color ','wp-rate-and-review'); ?></label>
 							    		</div>
 							    	</div>
 							    	<div class="wpic-cd-8">
@@ -144,7 +143,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 
 					    	<input type="hidden" name="review_template" value="<?php echo $wp_selected_template;  ?>" id="review_template">
 							<input type="hidden" name="wcr_nonce" value="<?php echo wp_create_nonce("wcr"); ?>"/>
-							<input type="submit" name="setting-name" class="button button-primary button-large" value="Save" />
+							<input type="submit" name="setting-name" class="button button-primary button-large" value="<?php echo esc_html__('Save Settings','wp-rate-and-review'); ?> " />
 					    </form>
 					</div>
 			  </div>
