@@ -1586,7 +1586,7 @@ cursor: pointer;
     content: "";
     width: 24px;
     height: 24px;
-    background: url('../images/iconfinder_15_Tick_16x16_173960.png');
+    background: url("../../images/iconfinder_15_Tick_16x16_173960.png");
     margin: 0 auto;
     text-align: center;
     bottom: 4px;

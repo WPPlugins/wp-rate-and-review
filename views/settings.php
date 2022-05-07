@@ -99,7 +99,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 										        $id =  $next_the_query->post->ID;
 										        $title = get_the_title($id);
 										        $title = substr($title, 0, 40);
-										        $selected = (in_array($id, $plugin_settings['wphp_exclude_products']))?'selected': ''; ?>
+										        $selected = (!empty($plugin_settings['wphp_exclude_products']) &&  in_array($id, $plugin_settings['wphp_exclude_products']))?'selected': ''; ?>
 										        <option <?php echo $selected; ?> value="<?php echo $id; ?>"><?php echo $title; ?></option>
 										        <?php
 										    }
