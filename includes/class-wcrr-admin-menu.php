@@ -39,7 +39,6 @@ class WCRR_Admin_Menu
 				array($this,'wcrr_plugin_overview'),
 	      		'dashicons-welcome-widgets-menus');
 
-
 			add_submenu_page( 'wp_rate_overview',
 			 __('Settings','wp-rate-and-review'), 
 			 __('Settings','wp-rate-and-review'),
@@ -97,11 +96,21 @@ class WCRR_Admin_Menu
 
 		}
 
+		/* Redirect */
+		function wcrr_redirect( $url ) {
+			?>
+			<script type="text/javascript">
+			window.location = "<?php echo esc_url_raw($url); ?>";
+			</script>
+			<?php 
+		}
+
 		function wcrr_plugin_settings(){
 
 
 			$settings = array();
 			register_setting( 'wcr_options_group','wcr_options_group');
+
  
 			if(isset($_POST) && isset($_POST['action']) && ( sanitize_text_field( wp_unslash($_POST['action']))=="rating-form")  ){
 				
@@ -112,16 +121,20 @@ class WCRR_Admin_Menu
 				   if($checknonce){
 					   $error=false;
 					   if(!$error){ 
- 
-						   $settings['wp_enable_rate_review'] = (!empty( $_POST['wp_enable_rate_review'])) ? sanitize_text_field( wp_unslash( $_POST['wp_enable_rate_review'] ) ) : '';
-						   $settings['wphp_exclude_products'] = (!empty($_POST['wphp_exclude_products'])) ? (array)$_POST['wphp_exclude_products'] :array();
-						   $settings['wp_pbar_bg_color'] = (!empty($_POST['wp_pbar_bg_color'])) ? sanitize_text_field( wp_unslash( $_POST['wp_pbar_bg_color'] ) ) : '';  
-						   $settings['wp_pbar_fill_color'] = (!empty($_POST['wp_pbar_fill_color'])) ? sanitize_text_field( wp_unslash( $_POST['wp_pbar_fill_color'] ) ) : '';  
-						   $settings['review_template'] = (!empty($_POST['review_template'])) ? sanitize_text_field( wp_unslash( $_POST['review_template'] ) ) : '';  
-						   $settings['wp_progress_bar_height'] = (!empty($_POST['wp_progress_bar_height'])) ? sanitize_text_field( wp_unslash( $_POST['wp_progress_bar_height'] ) ) : '';  
+
+							unset($_POST['wcr_nonce']);
+							unset($_POST['submit']);
+							unset($_POST['action']);
+
+							foreach($_POST as $key=>$posted_value){
+								if(!empty($posted_value)){
+									$settings[$key] = (!empty( $posted_value)) ? sanitize_text_field( wp_unslash( $posted_value ) ) : '';
+								}
+							}
 						   update_option('wcr_options_group',$settings);
 						   $this->result['success'] = esc_html__('Settings Saved Successfully.','wp-rate-and-review');
-					   }
+						   $this->wcrr_redirect("admin.php?page=wcr_rate_review_settings");
+						}
 				   }else{
 					   wp_die('Cheating');
 				   }

@@ -3,16 +3,16 @@ Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 5.8
-Stable tag: 1.0.9
-Requires PHP: 5.6
-Tested up to: 6.0
+Stable tag: 1.1.0
+Requires PHP: 7.4
+Tested up to: 6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
 
 == Description ==
 
- WP Rate And Review show your rating and review with progress bar on product details page. You could control component from plugin settings page. 
+ WP Rate And Review show rating and review with multiple attracting designon product details page. You could control component of designs from plugin settings page. This plugin provide advance way of handle review and rating of woocommerce product. 
 
 == Features ==
  

@@ -1,0 +1,243 @@
+/**Template 1 **/
+.rating_wrapper {
+    height: 120px;
+    width: 500px;
+    display: flex;
+}
+
+.rating_summary_wrapper{
+    height: 120px;
+    width: 200px;
+}
+
+.progressbar_wrapper {
+    /* height: 120px; */
+    width: 300px;
+   
+}
+
+.average_rating_wrapper{
+    height: 50px;
+    width: 200px;
+    display: flex;
+    justify-content: center;
+}
+
+.total_rating_reviews {
+    height: 66px;
+    width: 200px;
+    display: flex;
+    justify-content: center;
+    font-size: medium;
+    font-weight: 800;
+}
+
+.average_rating{
+    margin-block-start: auto;
+    font-size: larger;
+    font-weight: 800;
+}
+
+.average_rating_icon {
+    margin-block-start: auto;
+    color: blue;
+    font-size: larger;
+    font-weight: 800;
+}
+.rating_progressbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.rating_number {
+    /* margin-top: 8px; */
+/*    height: 13px;*/
+    font-size: large;
+    font-weight: 800;
+}
+
+.rating_icon {
+/*    color: blue;*/
+    /* margin-top: 9px; */
+/*    height: 12px;*/
+    font-size: initial;
+}
+
+.fill_progress_bar {
+    height: 15px;
+    background-color: blue;
+}
+
+.background_progress_bar {
+    background-color: #e3dede;
+    margin-top: 6px;
+    height: 15px;
+    width: 220px;
+    font-size: large;
+    font-weight: 800;
+}
+#div12 {
+													height: 26px;
+													align-items: center;
+													display: flex;
+													justify-content: center;
+													font-size: medium;
+													font-weight: 800;
+													padding-top: 3px;
+												}
+												.prd_ratings {
+    color: #fb760b;
+    font-size: 16px;
+    font-weight: 500;
+    margin-right: 127px;
+    padding-top: 13px;
+}
+.temp4userspace{
+	letter-spacing: 10px;
+}
+/**Template 4**/
+
+
+
+
+
+.rating {
+													margin-bottom: 20px;
+													width: 300px;
+													display: flex;
+													flex-direction: column;
+												}
+
+												#div2 {
+													height: 120px;
+													width: 300px;
+													display: flex;
+												}
+
+												#div21 {
+													height: 120px;
+													width: 15px;
+													margin-inline: 10px;
+												}
+
+												.div212 {
+													margin-top: 9px;
+													height: 12px;
+													font-size: initial;
+													font-weight: 800;
+												}
+
+												#div22 {
+													height: 120px;
+													width: 25px;
+												}
+
+												#div23 {
+													height: 120px;
+													width: 225px;
+												}
+
+												.div213 {
+													color: red;
+													margin-top: 9px;
+													height: 12px;
+													font-size: initial;
+												}
+
+												.div2131 {
+													color: yellow;
+													margin-top: 9px;
+													height: 12px;
+													font-size: initial;
+												}
+
+												.div2132 {
+													color: #14e014;
+													margin-top: 9px;
+													height: 12px;
+													font-size: initial;
+												}
+
+												.div231 {
+													height: 15px;
+													width: 80%;
+													background-color: red;
+												}
+
+												.div232 {
+													height: 15px;
+													width: 40%;
+													background-color: red;
+												}
+
+												.div233 {
+													height: 17px;
+													width: 10%;
+													background-color: yellow;
+													bottom: 1px;
+													right: 1px;
+													position: relative;
+												}
+
+												.div234 {
+													height: 15px;
+													width: 10%;
+													background-color: #14e014;
+												}
+
+												.div230 {
+													height: 15px;
+													width: 10%;
+													background-color: red;
+												}
+
+												.div214 {
+													background-color: #e3dede;
+													margin-top: 6px;
+													height: 15px;
+													width: 220px;
+													
+													font-size: smaller;
+													text-align: center;
+													position: relative;
+												}
+
+												#div1 {
+													height: 66px;
+													width: 300px;
+													margin-bottom: 20px;
+												}
+
+												.div01 {
+													height: 25px;
+													width: 300px;
+													text-align: center;
+													font-size: x-large;
+													font-weight: 800;
+												}
+
+												.div02 {
+													height: 25px;
+													width: 300px;
+													text-align: center;
+
+												}
+
+												.div03 {
+													height: 25px;
+													width: 300px;
+													text-align: center;
+													font-weight: 800;
+												}
+
+												#star {
+													color: #b3b0b0;
+												}
+
+												#span {
+													z-index: 99999;
+													position: absolute;
+													top: 0;
+												}
