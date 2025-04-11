@@ -1,4 +1,3 @@
-
 <?php
 /**
  *  Form Fields
@@ -129,7 +128,7 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 				}
 			}
 
-			$field['class'] = ($field['is_color']) ? $field['class'].' wpic-color' :$field['class'];
+			$field['class'] = isset($field['is_color']) ? $field['class'].' wpic-color' :$field['class'];
 
 
 
@@ -239,7 +238,7 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 			$field['cbvalue']       = isset( $field['cbvalue'] ) ? $field['cbvalue'] : 'yes';
 			$field['name']          = isset( $field['name'] ) ? $field['name'] : $field['id'];
 			$field['desc_tip']      = isset( $field['desc_tip'] ) ? $field['desc_tip'] : false;
-
+			$field['id']          = isset( $field['id'] ) ? $field['id'] : '';
 			// Custom attribute handling
 			$custom_attributes = array();
 

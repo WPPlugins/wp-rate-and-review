@@ -3,9 +3,9 @@ Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 5.8
-Stable tag: 1.1.0
-Requires PHP: 7.4
-Tested up to: 6.2
+Stable tag: 1.2.0
+Requires PHP: 8.2
+Tested up to: 6.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -41,6 +41,9 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 
 == Changelog ==
+
+= 1.1.0 =
+* Compatible to latest Wordpress and WooCommerce
 
 = 1.0.9 =
 * Compatible to latest Wordpress and WooCommerce
