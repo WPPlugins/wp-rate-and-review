@@ -1,42 +1,129 @@
-<div class="wrap about-wrap">
-	<h1><?php esc_html_e('Welcome to WP Rate And Review','wp-rate-and-review'); ?></h1>
-	<div class="about-text"><?php esc_html_e('Thank you for Installing!','wp-rate-and-review');?></div>
-	<div class="wphp-badge"><?php esc_html_e('Version '.$wcrr_rate_review->version,'wp-rate-and-review') ;?></div>
-	<div class="wphp_container">
-		<div class="wphp_plugin_features">
-			<h2><?php esc_html_e("Plugin's Features",'wp-rate-and-review');?></h2>
-			<ul>
-				<li><?php esc_html_e('Show Progress Bar :- You could show progress bar ratings in review tab on product details page. You could enable/disable progress from plugin settings.','wp-rate-and-review');?> </li>
-				<li><?php esc_html_e('Number of Ratings :- You could show number ratings for each rating points.','wp-rate-and-review');?></li>
-				<li><?php esc_html_e('Rate And Review Summary :- You could show rate and review summary including to average rating of product','wp-rate-and-review');?></li>
-				<li><?php esc_html_e('Progress Bar Color Manageable :- You could manage progress bar colors from plugin settings according to your theme layout.','wp-rate-and-review');?></li>
-				<li><?php esc_html_e('Plugin Auto disable if woocommerce not installed.','wp-rate-and-review');?></li>
+<div class="wprr-wrapper">
 
-				<li><?php esc_html_e('Use Shortcode :- You could use shortcode [wp_rate_review product_id="product_ID"] to show reivew and rating summary on any page/post.','wp-rate-and-review');?></li>
-				
-				<li><?php esc_html_e('Choose Review Template  :- You could use choose review template from setting page.','wp-rate-and-review');?></li>
+  <!-- Header -->
+  <div class="wprr-header">
+    <div class="wr-brand">
+      <div class="wr-icon"><img src="<?php echo esc_url( WCRR_IMAGES ); ?>rate-r2-logo-icon.png" width="60" height="60" alt="<?php esc_attr_e( 'WP Rate And Review Logo', 'wp-rate-and-review' ); ?>" /></div>
+      <div>
+        <h1><?php esc_html_e( 'WP Rate And Review', 'wp-rate-and-review' ); ?> <span class="wr-badge"><?php esc_html_e( 'Free', 'wp-rate-and-review' ); ?></span></h1>
+        <p><?php esc_html_e( 'Advance rating system for WooCommerce products', 'wp-rate-and-review' ); ?></p>
+      </div>
+    </div>
 
+    <div class="wr-meta">
+      <span class="wr-version"><?php esc_html_e( 'Version 1.2.1', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
+      <a href="<?php echo esc_url( 'https://rateandreviewpro.com/' ); ?>" target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-orange"><?php esc_html_e( '⚡ Upgrade to Pro', 'wp-rate-and-review' ); ?></a>
+    </div>
+  </div>
 
-			</ul>
-			<p><?php esc_html_e('Please support me keep further development of this plugin.','wp-rate-and-review');?></p>
-		<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-			<input type="hidden" name="cmd" value="_s-xclick">
-			<input type="hidden" name="hosted_button_id" value="GDLQNGJQRU4Q4">
-			<input type="image" src="<?php echo WCRR_IMAGES ?>/paypal2.png" border="0" name="submit" alt="PayPal – The safer, easier way to pay online!">
-		</form>
-		<p><?php esc_html_e('Please let me know your suggestions also.','wp-rate-and-review');?></p>
+  
 
-		</div>
-		<div class="wphp_other_plugins">
-			<h2><?php esc_html_e('My Other Plugins','wp-rate-and-review');?></h2>
-			<h4><a href="https://wordpress.org/plugins/wp-mega-menu-recent-posts/"><?php esc_html_e('WP Mega Menu Recent Posts','wp-rate-and-review');?></a></h4>
-			<img src="<?php echo WCRR_IMAGES; ?>/mega-772x250.png">
-			<p class="plugin_desc"><?php esc_html_e('WP Mega Menu Recent Posts plugin show recent posts under dropdown of menu in grid system. You can show text rollover effect after hover on image. This is the good solution for showing recent menu in grid using Mega Menu.','wp-rate-and-review');?></p>
-			<a class="plugin-download button button-primary button-large" href="https://downloads.wordpress.org/plugin/wp-mega-menu-recent-posts.zip"><?php esc_html_e('Download','wp-rate-and-review');?></a>
-			<h4><a href="https://wordpress.org/plugins/wp-mega-menu-recent-posts/"><?php esc_html_e('WP Help Popup','wp-rate-and-review');?></a></h4>
-			<img src="<?php echo WCRR_IMAGES; ?>/wp-helppopup-banner-772x250.png">
-			<p class="plugin_desc"><?php esc_html_e('WP Help Popup plugin show recent posts into help box. There is search box into popup for search sepecific posts. You show help box into specific pages only.','wp-rate-and-review');?></p>
-			<a class="plugin-download button button-primary button-large" href="https://downloads.wordpress.org/plugin/wp-help-popup.1.0.2.zip"><?php esc_html_e('Download','wp-rate-and-review');?></a>
-		</div>
-	</div>
+  <!-- Upgrade Banner -->
+  <div class="wr-upgrade">
+    <div class="wr-upgrade-left">
+      <span class="wr-tag"><?php esc_html_e( '🔥 Limited Offer', 'wp-rate-and-review' ); ?></span>
+      <h2><?php esc_html_e( 'Unlock the Full Power of WP Rate And Review Pro', 'wp-rate-and-review' ); ?></h2>
+      <p><?php esc_html_e( 'Take your WooCommerce store to the next level with advanced rating system.', 'wp-rate-and-review' ); ?></p>
+
+      <ul>
+        <li><?php esc_html_e( 'Multiple Beautiful Templates', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Image & Video Uploads', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Smart Review Summary Popup', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Like & Dislike Review Voting', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Advanced Filter for reviews', 'wp-rate-and-review' ); ?></li>
+      </ul>
+    </div>
+
+    <div class="wr-upgrade-box">
+      <h4><?php esc_html_e( 'Pro License', 'wp-rate-and-review' ); ?></h4>
+      <p class="wr-price"><span><?php esc_html_e( '$49', 'wp-rate-and-review' ); ?></span> <?php esc_html_e( '$30/LifeTime', 'wp-rate-and-review' ); ?></p>
+      <small class="wr-green"><?php esc_html_e( 'You save $19 with this offer!', 'wp-rate-and-review' ); ?></small>
+      <a href="<?php echo esc_url( 'https://rateandreviewpro.com/' ); ?>" target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-orange full"><?php esc_html_e( '⚡ Upgrade to Pro Now', 'wp-rate-and-review' ); ?></a>
+      <small><?php esc_html_e( '10-day money-back guarantee', 'wp-rate-and-review' ); ?></small>
+    </div>
+  </div>
+
+  <!-- Feature Comparison -->
+  <div class="wr-card">
+    <h2><?php esc_html_e( 'Feature Comparison', 'wp-rate-and-review' ); ?></h2>
+    <p class="wr-muted"><?php esc_html_e( 'See what you get with Free vs Pro', 'wp-rate-and-review' ); ?></p>
+
+    <table class="wr-table">
+      <thead>
+        <tr>
+          <th><?php esc_html_e( 'Feature', 'wp-rate-and-review' ); ?></th>
+          <th><?php esc_html_e( 'Free', 'wp-rate-and-review' ); ?></th>
+          <th class="wr-pro"><?php esc_html_e( 'Pro', 'wp-rate-and-review' ); ?></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><?php esc_html_e( 'Multiple Beautiful Templates', 'wp-rate-and-review' ); ?></td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Image & Video Uploads', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Smart Review Summary Popup 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Like & Dislike Review Voting 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Advanced Filter for reviews 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Grid & List Layouts 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'A/B Testing 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Priority Support 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Custom Integrations 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="wr-testimonials">
+    <div class="wr-card">
+      <p>★★★★★</p>
+      <p><?php esc_html_e( '"Impressive design and smooth image slider. The popup functionality is clean and doesn\'t interrupt the user experience. The filtering is decent, though I wish it had more advanced options. Review voting works as expected. Overall, a very useful tool for WooCommerce sites."', 'wp-rate-and-review' ); ?></p>
+      <strong><?php esc_html_e( 'Manisha Chauhan', 'wp-rate-and-review' ); ?></strong><br>
+      <small><?php esc_html_e( 'E-commerce Manager', 'wp-rate-and-review' ); ?></small>
+    </div>
+
+    <div class="wr-card">
+      <p>★★★★★</p>
+      <p><?php esc_html_e( '"Exactly what I needed for my product pages! Visitors love the clean review section and the image zoom popup. Voting helps surface the best feedback. Filtering is helpful, and everything is responsive. Great job by the developer!."', 'wp-rate-and-review' ); ?></p>
+      <strong><?php esc_html_e( 'Olivia Martinez', 'wp-rate-and-review' ); ?></strong><br>
+      <small><?php esc_html_e( 'Store Owner', 'wp-rate-and-review' ); ?></small>
+    </div>
+  </div>
+
+  <div class="wr-footer">
+    <?php esc_html_e( 'WP Rate And Review v1.2.1 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
+  </div>
 </div>

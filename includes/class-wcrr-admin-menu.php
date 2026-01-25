@@ -7,6 +7,7 @@
 class WCRR_Admin_Menu
 {
 
+	public $result = array();
 	/**
 	 * Class constructor.
 	 */
@@ -32,12 +33,13 @@ class WCRR_Admin_Menu
 		function wcrr_plugin_menu(){
 
 			add_menu_page( 
-				__('WP Rate And Review ', 'wp-rate-and-review' ),
+				__('Home ', 'wp-rate-and-review' ),
 				__('WP Rate And Review','wp-rate-and-review'),
 				'manage_options',
 				'wp_rate_overview',
 				array($this,'wcrr_plugin_overview'),
-	      		'dashicons-welcome-widgets-menus');
+	      		WCRR_IMAGES."rate-review-pro-icon2.png"
+				);
 
 			add_submenu_page( 'wp_rate_overview',
 			 __('Settings','wp-rate-and-review'), 

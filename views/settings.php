@@ -302,20 +302,6 @@ $form_fields .= $plugin_settings_form->wpub_wp_text_input(
     )
 );
 
-// $form_fields .= $plugin_settings_form->wpub_wp_text_input(
-//     array(
-//         'type' =>'number',
-//         'id'            => "wp_circle_size",
-//         'name'          => "wp_circle_size",
-//         'value'         => (!empty($plugin_settings['wp_circle_size'])) ?$plugin_settings['wp_circle_size']:'50',
-//         'label'         =>  esc_html__( 'Circle Size', 'wp-rate-and-review' ),
-//         'wrapper_class' => 'form-row',
-        
-//     )
-// );
-
-
-
 $form_fields .= $plugin_settings_form->wpub_wp_hidden_input(
     array(
         'name'          => "action",

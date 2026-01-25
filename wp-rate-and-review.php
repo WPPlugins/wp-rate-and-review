@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review
@@ -31,7 +31,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * Current plugin version
 		 * @var $version
 		 */
-		public  $version = '1.2.0';
+		public  $version = '1.2.1';
 
 		/**
 		 * Instance of plugin
@@ -43,6 +43,8 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * @var array
 		 */
 		public $result = array();
+
+		private $wcrr_admin = null;
 
 		/**
 		 * Constructor of class
@@ -56,6 +58,13 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 			$check_wooEnable = $this->wcrr_check_woo_enable();
 			if ($check_wooEnable) {
+				add_action('before_woocommerce_init', function(){
+
+						if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+							\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+
+						}
+					});
 				$this->wcrr_setup_plugin();
 			} else {
 				add_action('admin_notices', array($this, 'wcrr_required_woocommerce'));
@@ -79,7 +88,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 		function wcrr_required_woocommerce()
 		{
-?>
+		?>
 			<div class="notice notice-error">
 				<p><?php esc_html_e('WooCommerce is required for WP Rate and Review  plugin. Please install and configure woocommerce first.', 'wp-rate-and-review'); ?></p>
 			</div>
