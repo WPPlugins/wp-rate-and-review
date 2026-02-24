@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review
@@ -31,7 +31,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * Current plugin version
 		 * @var $version
 		 */
-		public  $version = '1.2.1';
+		public  $version = '1.2.2';
 
 		/**
 		 * Instance of plugin
@@ -235,20 +235,19 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 			wp_enqueue_style('wpic-wcprogressbar-css', plugin_dir_url(__FILE__) . 'assets/css/wphp-progressbar.css');
 			wp_enqueue_style('wpic-allfontawesome-css', plugin_dir_url(__FILE__) . 'assets/css/all.min.css');
-			//wp_enqueue_style('wpic-frontend-css', plugin_dir_url(__FILE__) . 'assets/css/wpic-frontend.css');
-
-
-			$plugin_seings_rate = maybe_unserialize(get_option('wcr_options_group'));
-			$review_template = (!empty($plugin_seings_rate['review_template'][0])) ?$plugin_seings_rate['review_template'][0]:'';
+			wp_enqueue_style('wpic-frontend-css', plugin_dir_url(__FILE__) . 'assets/css/wpic-frontend.css');
+			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
+		$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 'singlecolor'; 
 
 			
 			if ($review_template==$review_template) {
-								wp_enqueue_style('wpic-frontend-css', plugin_dir_url(__FILE__) . 'templates/woocommerce/'.$review_template.'/'.$review_template.'.css');
+								wp_enqueue_style('wpic-frontend-csss', plugin_dir_url(__FILE__).'templates/woocommerce/'.$review_template.'/'.$review_template.'.css');
+
+							
 			}
 
 
 
-			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
 			$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ? $plugin_settings['wp_pbar_bg_color'] : '';
 			$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ? $plugin_settings['wp_pbar_fill_color'] : '';
 			$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ? $plugin_settings['wp_progress_bar_height'] : 5;
@@ -267,15 +266,14 @@ if (!class_exists('WCRR_Rate_Review')) {
 			$wp_average_star_background_color = (!empty($plugin_settings['wp_average_star_background_color'])) ? $plugin_settings['wp_average_star_background_color'] : '';
 			$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ? $plugin_settings['wp_progress_bar_height'] : '';
 
-			$selected_tempalte = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 'singlecolor';
+			$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 'singlecolor';
 			$custom_css = "";
 
-			
 			if ($review_template == 1) {
 
 				
-				 $custom_css .= "	.temp1progress5{background-color:" . $wp_pbar_fill_color1 . "  !important;}";
-				 $custom_css .= "	.temp1star5{color:" . $wp_pbar_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp1progress5{background-color:" . $wp_pbar_fill_color5 . "  !important;}";
+				 $custom_css .= "	.temp1star5{fill:" . $wp_pbar_fill_color5 . "  !important;}";
 				 $custom_css .= "	.temp1averagestar{color:" . $wp_pbar_fill_color1 . "  !important;}";
 				 $custom_css .= "	.rating_wrapper .temp1background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 				   $fill_height = $wp_progress_bar_height;
@@ -285,20 +283,20 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 				
 
-				$custom_css .= "	.temp1progress4{background-color:" . $wp_pbar_fill_color1 . " !important;}";
-				$custom_css .= "	.temp1star4{color:" . $wp_pbar_fill_color1 . "  !important;}";
+				$custom_css .= "	.temp1progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
+				$custom_css .= "	.temp1star4{fill:" . $wp_pbar_fill_color4 . "  !important;}";
 				
 				 
-				 $custom_css .= "	.temp1progress3{background-color:" . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp1star3{color:" . $wp_pbar_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp1progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
+				 $custom_css .= "	.temp1star3{fill:" . $wp_pbar_fill_color3 . "  !important;}";
 				$custom_css .= "	.wcrr_average_star .wcrr_av_score3:before{color:" . $wp_pbar_fill_color1 . " !important;}";
 
 				 
-				$custom_css .= "	.temp1progress2{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				$custom_css .= "	.temp1star2{color:" . $wp_pbar_fill_color1 . "  !important;}";
+				$custom_css .= "	.temp1progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
+				$custom_css .= "	.temp1star2{fill:" . $wp_pbar_fill_color2 . "  !important;}";
 				
 				 $custom_css .= "	.temp1progress1{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp1star1{color:" . $wp_pbar_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp1star1{fill:" . $wp_pbar_fill_color1 . "  !important;}";
 			}
 
 						if ($review_template == 2) {
@@ -306,7 +304,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 			
 
 				 $custom_css .= "	.temp2progress5{background-color:" . $wp_pbar_fill_color5 . "  !important;}";
-				 $custom_css .= "	.temp2star5{color:" . $wp_star_fill_color5 . "  !important;}";
+				 $custom_css .= "	.temp2star5{fill:" . $wp_star_fill_color5 . "  !important;}";
 				 $custom_css .= "	.temp2averagestar{color:" . $wp_average_star_color . "  !important;}";
 				 $custom_css .= "	.rating_wrapper .temp2background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 				 $fill_height = $wp_progress_bar_height;
@@ -318,19 +316,19 @@ if (!class_exists('WCRR_Rate_Review')) {
 				 $four_star_fill_color = apply_filters('wcrr_four_star_fill_color', '#eb131a');
 
 				$custom_css .= "	.temp2progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
-				$custom_css .= "	.temp2star4{color:" . $wp_star_fill_color4 . "  !important;}";
+				$custom_css .= "	.temp2star4{fill:" . $wp_star_fill_color4 . "  !important;}";
 				
 				 
 				 $custom_css .= "	.temp2progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
-				 $custom_css .= "	.temp2star3{color:" . $wp_star_fill_color3 . "  !important;}";
+				 $custom_css .= "	.temp2star3{fill:" . $wp_star_fill_color3 . "  !important;}";
 			
 
 				 $two_star_fill_color = apply_filters('wcrr_two_star_fill_color', '#FFF568');
 				$custom_css .= "	.temp2progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
-				$custom_css .= "	.temp2star2{color:" . $wp_star_fill_color2 . "  !important;}";
+				$custom_css .= "	.temp2star2{fill:" . $wp_star_fill_color2 . "  !important;}";
 				
 				 $custom_css .= "	.temp2progress1{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp2star1{color:" . $wp_star_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp2star1{fill:" . $wp_star_fill_color1 . "  !important;}";
 				
 			}
 	if ($review_template == 3) {
@@ -355,7 +353,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 				 
 				 $custom_css .= "	.temp3progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
 				 $custom_css .= "	.temp3star3{color:" . $wp_star_fill_color3 . "  !important;}";
-				$custom_css .= "	.wcrr_average_star .wcrr_av_score3:before{color:" . $three_star_fill_color . " !important;}";
+				$custom_css .= "	.wcrr_average_star .wcrr_av_score3:before{color:" . $wp_star_fill_color3 . " !important;}";
 
 				 
 				$custom_css .= "	.temp3progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
@@ -368,7 +366,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 				
 				 $custom_css .= "	.temp4progress5{background-color:" . $wp_pbar_fill_color5 . "  !important;}";
-				 $custom_css .= "	.temp4star5{color:" . $wp_star_fill_color5 . "  !important;}";
+				 $custom_css .= "	.temp4star5{fill:" . $wp_star_fill_color5 . "  !important;}";
 				 $custom_css .= "	.rating .temp4background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 				 
 				 $fill_height = $wp_progress_bar_height;
@@ -381,24 +379,14 @@ if (!class_exists('WCRR_Rate_Review')) {
 				 $custom_css .= "	.temp1averagestar{color:" . $wp_average_star_color . "  !important;}";
 				 $custom_css .= "	.temp3strokestar{stroke:" . $wp_circle_stroke_color . "  !important;}";
 				 $custom_css .= "	.temp4strokestaraverage{color:" . $wp_circle_stroke_color . "  !important;}";
-				
-
-				
-
 				$custom_css .= "	.temp4progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
-				$custom_css .= "	.temp4star4{color:" . $wp_star_fill_color4 . "  !important;}";
-				
-				 
-				 $custom_css .= "	.temp4progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
-				 $custom_css .= "	.temp4star3{color:" . $wp_star_fill_color3 . "  !important;}";
-
-
-				 
+				$custom_css .= "	.temp4star4{fill:" . $wp_star_fill_color4 . "  !important;}";		 
+				$custom_css .= "	.temp4progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
+				$custom_css .= "	.temp4star3{fill:" . $wp_star_fill_color3 . "  !important;}";
 				$custom_css .= "	.temp4progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
-				$custom_css .= "	.temp4star2{color:" . $wp_star_fill_color2 . "  !important;}";
-				
+				$custom_css .= "	.temp4star2{fill:" . $wp_star_fill_color2 . "  !important;}";
 				 $custom_css .= "	.temp4progress1{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp4star1{color:" . $wp_star_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp4star1{fill:" . $wp_star_fill_color1 . "  !important;}";
 			}
 			if ($review_template == 5) {
 
@@ -409,18 +397,14 @@ if (!class_exists('WCRR_Rate_Review')) {
 				$custom_css .= "	.temp5star3{background-color:" . $wp_star_fill_color3 . "  !important;}";
 				$custom_css .= "	.temp5star2{background-color:" . $wp_star_fill_color2 . "  !important;}";
 				$custom_css .= "	.temp5star1{background-color:" . $wp_star_fill_color1 . "  !important;}";
-				$custom_css .= "	.rating .temp5background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
-
 				$fill_height = $wp_progress_bar_height;
-
-
 				 $custom_css .= "	.rating .temp5background_progress_bar_height{height:" . $fill_height . "px;}";
 			}
 			if ($review_template == 6) {	
 
 				
 				 $custom_css .= "	.temp6progress5{background-color:" . $wp_pbar_fill_color5 . "  !important;}";
-				 $custom_css .= "	.temp6star5{color:" . $wp_star_fill_color5 . "  !important;}";
+				 $custom_css .= "	.temp6star5{fill:" . $wp_star_fill_color5 . "  !important;}";
 				 $custom_css .= "	.rating .temp6background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 				 $custom_css .= "	.rating .temp6background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 
@@ -431,33 +415,27 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 
 				 
-				 $custom_css .= "	.temp6strokestar{stroke:" . $wp_circle_stroke_color . "  !important;}";
-				 
-				 
-				
-
-				
-
+				 $custom_css .= "	.temp6strokestar{stroke:" . $wp_circle_stroke_color . "  !important;fill:".$wp_circle_stroke_color ." !important;}";
 				$custom_css .= "	.temp6progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
-				$custom_css .= "	.temp6star4{color:" . $wp_star_fill_color4 . "  !important;}";
+				$custom_css .= "	.temp6star4{fill:" . $wp_star_fill_color4 . "  !important;}";
 				
 				 
 				 $custom_css .= "	.temp6progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
-				 $custom_css .= "	.temp6star3{color:" . $wp_star_fill_color3 . "  !important;}";
+				 $custom_css .= "	.temp6star3{fill:" . $wp_star_fill_color3 . "  !important;}";
 
 
 				 
 				$custom_css .= "	.temp6progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
-				$custom_css .= "	.temp6star2{color:" . $wp_star_fill_color2 . "  !important;}";
+				$custom_css .= "	.temp6star2{fill:" . $wp_star_fill_color2 . "  !important;}";
 				
 				 $custom_css .= "	.temp6progress1{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp6star1{color:" . $wp_star_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp6star1{fill:" . $wp_star_fill_color1 . "  !important;}";
 			}
 			if ($review_template == 7) {
 
 				
 				 $custom_css .= "	.temp7progress5{background-color:" . $wp_pbar_fill_color5 . "  !important;}";
-				 $custom_css .= "	.temp7star5{color:" . $wp_star_fill_color5 . "  !important;}";
+				 $custom_css .= "	.temp7star5{fill:" . $wp_star_fill_color5 . "  !important;}";
 				  $custom_css .= "	.rating .temp7background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 				  $fill_height = $wp_progress_bar_height;
 
@@ -466,7 +444,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 
 				 
-				 $custom_css .= "	.temp7averagestar{color:" . $wp_average_star_color . "  !important;}";
+				 $custom_css .= "	.temp7averagestar{fill:" . $wp_average_star_color . "  !important;}";
 				 $custom_css .= "	.temp7averagestarbackground{color:" . $wp_average_star_background_color . "  !important;}";
 				 
 				 
@@ -475,25 +453,25 @@ if (!class_exists('WCRR_Rate_Review')) {
 				
 
 				$custom_css .= "	.temp7progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
-				$custom_css .= "	.temp7star4{color:" . $wp_star_fill_color4 . "  !important;}";
+				$custom_css .= "	.temp7star4{fill:" . $wp_star_fill_color4 . "  !important;}";
 				
 				 
 				 $custom_css .= "	.temp7progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
-				 $custom_css .= "	.temp7star3{color:" . $wp_star_fill_color3 . "  !important;}";
+				 $custom_css .= "	.temp7star3{fill:" . $wp_star_fill_color3 . "  !important;}";
 
 
 				 
 				$custom_css .= "	.temp7progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
-				$custom_css .= "	.temp7star2{color:" . $wp_star_fill_color2 . "  !important;}";
+				$custom_css .= "	.temp7star2{fill:" . $wp_star_fill_color2 . "  !important;}";
 				
 				 $custom_css .= "	.temp7progress1{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp7star1{color:" . $wp_star_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp7star1{fill:" . $wp_star_fill_color1 . "  !important;}";
 			}
 			if ($review_template == 8) {
 
 				
 				 $custom_css .= "	.temp8progress5{background-color:" . $wp_pbar_fill_color5 . "  !important;}";
-				 $custom_css .= "	.temp8star5{color:" . $wp_star_fill_color5 . "  !important;}";
+				 $custom_css .= "	.temp8star5{fill:" . $wp_star_fill_color5 . "  !important;}";
 				 $custom_css .= "	.rating .temp8background_progress_bar{height:" . $wp_progress_bar_height . "px;}";
 				 		  $fill_height = $wp_progress_bar_height;
 
@@ -507,20 +485,20 @@ if (!class_exists('WCRR_Rate_Review')) {
 				 
 
 				$custom_css .= "	.temp8progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
-				$custom_css .= "	.temp8star4{color:" . $wp_star_fill_color4 . "  !important;}";
+				$custom_css .= "	.temp8star4{fill:" . $wp_star_fill_color4 . "  !important;}";
 				
 				 
 				 $custom_css .= "	.temp8progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
-				 $custom_css .= "	.temp8star3{color:" . $wp_star_fill_color3 . "  !important;}";
+				 $custom_css .= "	.temp8star3{fill:" . $wp_star_fill_color3 . "  !important;}";
 
 			
 
 				 
 				$custom_css .= "	.temp8progress2{background-color: " . $wp_pbar_fill_color2 . " !important;}";
-				$custom_css .= "	.temp8star2{color:" . $wp_star_fill_color2 . "  !important;}";
+				$custom_css .= "	.temp8star2{fill:" . $wp_star_fill_color2 . "  !important;}";
 				
 				 $custom_css .= "	.temp8progress1{background-color: " . $wp_pbar_fill_color1 . " !important;}";
-				 $custom_css .= "	.temp8star1{color:" . $wp_star_fill_color1 . "  !important;}";
+				 $custom_css .= "	.temp8star1{fill:" . $wp_star_fill_color1 . "  !important;}";
 			}
 			wp_add_inline_style('wpic-wcprogressbar-css', $custom_css);
 		}
@@ -717,7 +695,6 @@ if (!class_exists('WCRR_Rate_Review')) {
 						?>
 
 							<div class="wcrrp_product_review_wrapper <?php echo $selected_tempalte; ?> ">
-								<h2>Reviews & Ratings</h2>
 								<div class="wcrr_average_review_rating">
 
 									<?php
@@ -727,12 +704,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 										case '3':
 										$totalWidth = 284;
 								$new_width = ($average_percentage / 100) * $totalWidth;
-
-
-			
-								
 									?>
-									
 											<div class="rating">
 												<div id="div1">
 													<div class="star_rating_point">
@@ -745,7 +717,19 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 													<div id="div12">
 														
-														<div class="prd_ratings"><span class="star"><span class="temp3strokestaraverage" style="width: <?php echo $average_percentage; ?>px"></span></span></div>
+														<div class="prd_ratings">
+															<span class="star">
+																																				<?php
+													for ($j = 1; $j<=5; $j++) {
+													?>
+															<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#ff3131">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg>
+													<?php 	} ?>
+															</span>
+														</div>
 													</div>
 												</div>
 												<div id="div2">
@@ -759,7 +743,13 @@ if (!class_exists('WCRR_Rate_Review')) {
 													?>
 														<div class="rating_progressbar">
 															<div class="rating_number"><?php echo $i; ?></div>
-															<div class="rating_icon temp3star<?php echo $i; ?>"><i class="fa-sharp fa-solid fa-star"></i></div>
+															<div class="rating_icon temp3star<?php echo $i; ?>">
+																<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#ff3131">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg>
+															</div>
 															<div class="background_progress_bar temp3background_progress_bar">
 																<div class="fill_progress_bar temp3background_progress_bar temp3progress<?php echo $i; ?>" style="width:<?php echo $width; ?>%"></div>
 															</div>
@@ -783,7 +773,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 												<div class="rating_summary_wrapper">
 													<div class="average_rating_wrapper">
 														<div class="average_rating"><?php echo $average; ?></div>
-														<div class="average_rating_icon"><i class="fa-sharp fa-solid fa-star temp2averagestar"></i></div>
+														<div class="average_rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#ff3131">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 
 													</div>
 													<div class="total_rating_reviews"><?php echo $rating_count; ?> Ratings & <?php echo $total_review_count; ?> Reviews</div>
@@ -797,7 +791,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 													?>
 														<div class="rating_progressbar">
 															<div class="rating_number"><?php echo $i; ?></div>
-															<div class="rating_icon temp2star<?php echo $i; ?>"><i class="fa-sharp fa-solid fa-star"></i></div>
+															<div class="rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class ="temp2star<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 															<div class="temp2background_progress_bar background_progress_bar ">
 																<div class="fill_progress_bar temp2background_progress_bar temp2progress<?php echo $i; ?>" style="width:<?php echo $width; ?>%"></div>
 															</div>
@@ -817,7 +815,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 												<div class="rating_summary_wrapper">
 													<div class="average_rating_wrapper">
 														<div class="average_rating"><?php echo $average; ?></div>
-														<div class="average_rating_icon"><i class="fa-sharp fa-solid fa-star temp1averagestar"></i></div>
+														<div class="average_rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#ad16ff">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 
 													</div>
 													<div class="total_rating_reviews"><?php echo $rating_count; ?> Ratings & <?php echo $total_review_count; ?> Reviews</div>
@@ -831,7 +833,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 													?>
 														<div class="rating_progressbar">
 															<div class="rating_number"><?php echo $i; ?></div>
-															<div class="rating_icon"><i class="fa-sharp fa-solid fa-star temp1star<?php echo $i; ?>"></i></div>
+															<div class="rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class ="temp1star<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 															<div class="background_progress_bar temp1background_progress_bar">
 																<div class="fill_progress_bar temp1background_progress_bar_height temp1progress<?php echo $i; ?>" style="width:<?php echo $width; ?>%"></div>
 															</div>
@@ -853,7 +859,16 @@ if (!class_exists('WCRR_Rate_Review')) {
 													<div class="div01"><?php echo $average; ?></div>
 													<div id="div12">
 														
-														<div class="prd_ratings"><span class="star temp4-star"><span class="temp4strokestaraverage" style="width: <?php echo $average_percentage; ?>px"></span></span></div>
+														<div class="prd_ratings">
+															<span class="star temp4-star">
+																<?php
+													for ($j = 1; $j<=5; $j++) {
+													?>
+															<i class="fa-sharp fa-solid fa-star temp4averagestar"></i>
+													<?php 	} ?>
+																</span>
+															</span>
+														</div>
 													</div>
 													<div class="div03">
 														<i class="fa-solid fa-user temp4userspace"></i><?php echo $total_review_count; ?> Total
@@ -870,7 +885,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 													?>
 														<div class="rating_progressbar">
 															<div class="rating_number"><?php echo $i; ?></div>
-															<div class="rating_icon"><i class="fa-sharp fa-solid fa-star temp4star<?php echo $i; ?>"></i></div>
+															<div class="rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class ="temp4star<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 															<div class="div214 temp4background_progress_bar">
 																<span id="span"><?php echo $percentage; ?>%</span>
 																<div class="div231 temp4background_progress_bar_height temp4progress<?php echo $i; ?>" style="width:<?php echo $width; ?>%"></div>
@@ -892,7 +911,6 @@ if (!class_exists('WCRR_Rate_Review')) {
 											<div class="rating">
 												<div id="div1">
 													<div class="div01">Product Rating</div>
-
 												</div>
 												<div class="progressbar_wrapper">
 													<?php
@@ -902,17 +920,25 @@ if (!class_exists('WCRR_Rate_Review')) {
 														$width = round(($no_of_ratings_for_star / $rating_count) * 5);
 													?>
 														<div class="rating_progressbar">
-															<div class="div212 temp5star<?php echo $i; ?>"><?php echo $i; ?></div>
+															<div class="div212"><?php echo $i; ?>.0</div>
 															<div class="div214 temp5background_progress_bar">
 																<?php for ($j = 1; $j <= 5; $j++) {
 																	if ($i >= $j) {
 																?>
-																		<i class="fa-sharp fa-solid fa-star temp5averagestar temp5background_progress_bar_height" id="st1"></i>
+																		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" id="st1" class ="temp5averagestar<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg>
 																	<?php
 																	} else {
 																	?>
 
-																		<i class="fa-sharp fa-solid fa-star temp5averagestarbackground temp5background_progress_bar_height" id="st2"></i>
+																		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" id="st2" class ="temp5averagestar<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg>
 																<?php
 																	}
 																} ?>
@@ -957,7 +983,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 													?>
 														<div class="rating_progressbar">
 															<div class="div212"><?php echo $i; ?></div>
-															<div class="div213"><i class="fa-sharp fa-solid fa-star temp6star<?php echo $i; ?>"></i></div>
+															<div class="div213"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" id="st1" class ="temp6star<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 															<div class="div214 temp6background_progress_bar">
 																<div class="div231 temp6background_progress_bar_height temp6progress<?php echo $i; ?>" style="width:<?php echo $new_widthtem6; ?>%"><?php echo $width; ?></div>
 															</div>
@@ -978,8 +1008,8 @@ if (!class_exists('WCRR_Rate_Review')) {
 												<div id="div1">
 													<div class="div1a">Rating Overview</div>
 													<div class="div1b">
-														<div class="div1b1"><?php echo $average; ?></div>
-														<div class="div1b2">/5</div>
+														<div class="div1b1"><?php echo $average; ?>/</div>
+														<div class="div1b2">5</div>
 													</div>
 													<div class="div1c">
 													<?php
@@ -1011,7 +1041,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 														<div class="rating_progressbar">
 															<div class="div21a"><?php echo $i; ?></div>
 															
-															<div class="div213"><i class="fa-sharp fa-solid fa-star temp7star<?php echo $i; ?>"></i></div>
+															<div class="div213"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" id="st1" class ="temp7star<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 															<div class="div214 temp7background_progress_bar">
 																<div class="div231 temp7background_progress_bar_height temp7progress<?php echo $i; ?>" style="width:<?php echo $new_widthtem7; ?>%"></div>
 															</div>
@@ -1035,7 +1069,18 @@ if (!class_exists('WCRR_Rate_Review')) {
 												<div id="div1">
 													<div class="div01"><?php echo $average; ?></div>
 													<div class="div02">
-														<div class="prd_ratings tem8averagestart"><span class="star"><span class="temp8strokestaraverage" style="width: <?php echo $average_percentage; ?>px"></span></span></div>
+														<div class="prd_ratings tem8averagestart">
+															<span class="star">
+																<?php
+													for ($j = 1; $j<=5; $j++) {
+													?>
+															<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg>
+													<?php 	} ?>
+															</span></div>
 													</div>
 													<div class="div03">
 														<i class="fa-solid fa-user temp8userspace"></i><?php echo $total_review_count; ?> Total
@@ -1052,7 +1097,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 													?>
 														<div class="rating_progressbar">
 															<div class="rating_number"><?php echo $i; ?></div>
-															<div class="rating_icon"><i class="fa-sharp fa-solid fa-star temp8star<?php echo $i; ?>"></i></div>
+															<div class="rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" class ="temp8star<?php echo $i; ?>">
+																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
+																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
+																</g> 
+															</svg></div>
 															<div class="div214 temp8background_progress_bar">
 																<span id="span"><?php echo $percentage; ?>%</span>
 																<div class="div231 temp8background_progress_bar_height temp8progress<?php echo $i; ?>" style="width:<?php echo round($width,2); ?>%"></div>

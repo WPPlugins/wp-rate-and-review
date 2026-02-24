@@ -14,7 +14,7 @@ $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?
 
 $form_fields .= $plugin_settings_form->wpub_wp_group(
     array(
-        'label'         =>  esc_html__( 'WP Rate And Review Settings', 'wp-rate-and-review' ),
+        'label'         =>  esc_html__( 'General Settings', 'wp-rate-and-review' ),
         'wrapper_class' => 'form-row',
         
     )
@@ -135,7 +135,7 @@ $form_fields .= $plugin_settings_form->wpub_wp_textarea_input(
     array(
         'name' => 'wp_rate_and_review_summary',
         'id'=>'wp_rate_and_review_summary',
-        'label'=>'Rate & Review Summary Text',
+        'label'=>'Summary Text',
         'value' =>(!empty($wcov_otp_config)) ?$wcov_otp_config:$default_rating_text,
         'rows'=>5,
         'cols'=>2,

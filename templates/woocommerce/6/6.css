@@ -9,7 +9,10 @@
     height: 120px;
     width: 200px;
 }
-
+.temp6strokestar {
+    stroke: #56b710;
+    fill: #56b710;
+}
 .progressbar_wrapper {
     /* height: 120px; */
     width: 300px;
@@ -47,8 +50,7 @@
 .rating_progressbar {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    margin-bottom:10px;
+    gap:10px;
 }
 
 .rating_number {
@@ -79,139 +81,120 @@
     font-size: large;
     font-weight: 800;
 }
-
 .temp6strokestarnumber {
-    color: white !important;
+    color: #fff!important;
     padding-top: 30px;
     position: absolute;
-    font-size: 11px;
+    font-size: 13px;
 }
-/**Template 6**/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .rating {
-													
-													margin-bottom: 20px;
-													width: 500px;
-													display: flex;
-												}
+	
+	margin-bottom: 20px;
+	width: 500px;
+	display: flex;
+	align-items: center;
+}
 
-												#div1 {
-													height: 120px;
-													width: 200px;
-												}
+#div1 {
+	height: 120px;
+	width: 200px;
+}
 
-												#div2 {
-													height: 120px;
-													width: 300px;
-													display: flex;
-												}
+#div2 {
+	height: 120px;
+	width: 300px;
+	display: flex;
+}
 
-												#div11 {
-													
-													height: 75px;
-													width: 200px;
-													display: flex;
-													justify-content: center;
-												}
+#div11 {
+	
+	height: 75px;
+	width: 200px;
+	display: flex;
+	justify-content: center;
+}
 
-												#div12 {
-													height: 18px;
-													width: 200px;
-													display: flex;
-													justify-content: center;
-													font-size: x-small;
-													font-weight: 800;
-												}
+#div12 {
+	height: 18px;
+	width: 200px;
+	display: flex;
+	justify-content: center;
+	font-size: x-small;
+	font-weight: 800;
+}
 
-												#div13 {
-													height: 18px;
-													width: 200px;
-													display: flex;
-													justify-content: center;
-													font-size: x-small;
-													font-weight: 800;
-												}
+#div13 {
+	height: 18px;
+	width: 200px;
+	display: flex;
+	justify-content: center;
+	font-size: x-small;
+	font-weight: 800;
+}
 
-												#div21 {
-													height: 120px;
-													width: 25px;
+#div21 {
+	height: 120px;
+	width: 25px;
 
-												}
+}
 
-												#div22 {
-													height: 120px;
-													width: 25px;
-												}
+#div22 {
+	height: 120px;
+	width: 25px;
+}
 
-												#div23 {
-													height: 120px;
-													width: 225px;
-												}
+#div23 {
+	height: 120px;
+	width: 225px;
+}
 
-												.div212 {
-													margin-top: 4px;
-/*													height: 13px;*/
-													font-size: large;
-													font-weight: 800;
-												}
+.div212 {
+	margin-top: 4px;
+	font-size: large;
+	font-weight: 500;
+}
 
-												.div213 {
-													margin-top: 4px;
-/*													height: 12px;*/
-													font-size: initial;
-												}
+.div213 {
+	margin-top: 4px;
+	font-size: initial;
+}
 
-												.div231 {
-													height: 15px;
-													width: 20%;
-													background-color: #64d56d;
-												}
+.div231 {
+	height: 15px;
+	width: 20%;
+	background-color: #64d56d;
+	font-size: 12px;
+}
 
-												.div232 {
-													height: 15px;
-													width: 10%;
-													background-color: #64d56d;
-												}
+.div232 {
+	height: 15px;
+	width: 10%;
+	background-color: #64d56d;
+}
 
-												.div233 {
-													height: 15px;
-													width: 5%;
-													background-color: #64d56d;
-												}
+.div233 {
+	height: 15px;
+	width: 5%;
+	background-color: #64d56d;
+}
 
-												.div234 {
-													height: 15px;
-													width: 2%;
-													background-color: #64d56d;
-												}
+.div234 {
+	height: 15px;
+	width: 2%;
+	background-color: #64d56d;
+}
 
-												.div235 {
-													height: 15px;
-													width: 8%;
-													background-color: #64d56d;
-												}
+.div235 {
+	height: 15px;
+	width: 8%;
+	background-color: #64d56d;
+}
 
-												.div214 {
-													background-color: #e3dede;
-													margin-top: 8px;
-													height: 15px;
-													width: 220px;
-													font-size: xx-small;
-													font-weight: 800;
-												}
+.div214 {
+	background-color: #e3dede;
+	margin-top: 8px;
+	height: 15px;
+	width: 220px;
+	font-size: xx-small;
+	font-weight: 800;
+}

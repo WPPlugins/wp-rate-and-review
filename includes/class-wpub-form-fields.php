@@ -64,17 +64,30 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 			$form_footer .= '</form>';
 			return $form_footer;
 		}
-		/**
-		 * echo  form html
-		 */
 		public function render($fields_markup) {
 			$form_output = '';
+			$img_logo = WCRR_IMAGES .'rate-and-revie-pro.png';
 			if(empty($fields_markup)){
 				$form_output = 'Please add form field first!';
+				
 			}
 			$form_output .='<div class="wpic_plugin_setting">
 
-					<div class="wpic_setting_container">';
+					<div class="wpic_setting_container">
+					<div class ="wphp-preminum">
+						<div>
+							<img src= "'.esc_url($img_logo).'" />
+						</div>
+						<div>
+							<button class ="wphp-upgrade-pro"> 
+								<a href ="https://rateandreviewpro.com/"> View Demo </a>
+							</button>
+							<button class ="wphp-upgrade-pro">
+								<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" rel="noopener noreferrer" >⚡ Upgrade to Pro</a>
+							 </button>
+						</div>											
+					 </div>
+					';
 			$form_header = $this->get_form_header();
 			$form_html = $form_header . $fields_markup . $this->get_form_footer();
 			$form_output .= $form_html;
