@@ -2,10 +2,10 @@
 Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
-Requires at least: 5.8
-Stable tag: 1.2.2
-Requires PHP: 8.2
-Tested up to: 6.7
+Requires at least: 6.2
+Stable tag: 1.2.3
+Requires PHP: 7.4
+Tested up to: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -16,16 +16,21 @@ WP Rate And Review enhances your WooCommerce product pages by displaying attract
 
 The plugin gives you full control over design components directly from the settings panel, allowing you to customize how ratings and reviews appear on your product detail pages.
 
-== Features ==
+**View Demo:** **[Review Grid Listing](https://rateandreviewpro.com/product/aurora-pro-wireless-headphones/#tab-reviews)**
+**More About Pro:** **[WP Rate And Review Pro Details](https://rateandreviewpro.com/)** | **Where To Buy:** **[Buy Pro Version](https://kninfotech.in/product/wp-rate-and-review-pro/)**
+
+Whether you want to highlight average ratings, show rating distribution, or display review summaries anywhere on your website, WP Rate And Review gives you complete control over how customer feedback is presented.
+
+==🗝️ Key Features ==
  
-*   Display rating progress bars inside the product review tab.
-*   Enable or disable the rating progress bar feature.
-*   Show rating counts for each star level (1–5 stars) with option to enable/disable.
-*   Display complete rating and review summary including average product rating.
-*   Show total number of submitted reviews.
-*   Show total number of submitted ratings.
-*   Fully customizable progress bar colors from the settings page.
-*   Use shortcode [wp_rate_review product_id="product_ID"] to display rating and review summary anywhere on pages or posts.
+✅  Beautiful rating summary with progress bars.
+✅  Enable or disable the rating progress bar feature.
+✅  Show rating distribution for each star level (1–5 stars).
+✅  Display complete rating and review summary with different template.
+✅  Show total number of submitted reviews.
+✅  Show total number of submitted ratings.
+✅  Customize progress bar colors to match your brand.
+✅  Use shortcode [wp_rate_review product_id="product_ID"] to display rating and review summary anywhere on pages or posts.
 
 ### 🚀 UPGRADE TO PRO VERSION
 ** [Upgrade To Pro](https://rateandreviewpro.com/pricing/) and unlock all premium features and support! 
@@ -41,6 +46,7 @@ The plugin gives you full control over design components directly from the setti
 ✅ Access to All Advanced Features
 ✅ Regular Updates with New Features
 ✅ Premium Customer Support
+
 `
 
 ### 🔥 MAIN FEATURES
@@ -51,13 +57,29 @@ The plugin gives you full control over design components directly from the setti
 *   Beautiful and modern summary layouts.
 *   Easy deactivation without losing saved settings or logs.
 
+### 🌟 Why Use WP Rate And Review?
+*   Increase customer trust with transparent review statistics.
+*   Improve product page engagement.
+*   Help shoppers make informed buying decisions.
+*   Create a more professional WooCommerce review experience.
+*   Easy setup with no coding required.
+
+
+### 🔥 PERFECT FOR 
+- ** WooCommerce Stores
+- ** Fashion & Apparel Shops
+- ** Electronics Stores
+- ** Beauty & Cosmetics Brands
+- ** Furniture & Home Decor Stores
+- ** Any business that relies on customer reviews and social proof
+
 ### 🎉 NEW SUMMARY TEMPLATE AND FEATURE REQUESTS
 We value customer feedback and continuously improve our plugin. If you have ideas for new features or require custom integrations, please submit your request through our contact form.
 
 ### 💩 BUG REPORTS
 Found a bug or something not working as expected? Please report it to us so we can resolve it quickly in the next release.
 
-### 🎦 HERE ARE A FEW VIDEO TUTORIALS
+### 🎦 VIDEO TUTORIALS FOR SETUP
 -   🎦 [How to Configure Plugin      ](https://youtu.be/L3a9IPK1EQI?si=gsTxBLneJqK3cHUj)
 -   🎦 [How it Works on Frontend     ](https://youtu.be/6TK1hWyBdL0?si=MGLXP4RvxmMD720Z)
 
@@ -85,6 +107,10 @@ Found a bug or something not working as expected? Please report it to us so we c
 
 
 == Changelog ==
+
+= 1.2.3 =
+* Settings page UI updated.
+* WooCommerce compatibility fixed.
 
 = 1.2.2 =
 * Plugin's settings page updated

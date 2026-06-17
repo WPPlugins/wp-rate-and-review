@@ -15,16 +15,17 @@ form#wcr_plugin_settting_save_form {
     margin-top: 10px;
     background: white;
     padding: 30px;
-    width: 80%;
+    width: 78%;
     margin:0 auto;
-    border-radius: 12px;
+    border-radius: 0px 12px 12px 0px ;
+    border: 1px solid rgb(218, 218, 218);
 }
 .submit-button-plugin {
     float: right;
 }
-input#submit{
-    background: hsl(230 65% 55%);
-    border-color: hsl(230 65% 55%);
+input#submit {
+    background: #0f172b;
+    border-color: #0f172b;
     color: #fff;
     text-decoration: none;
     text-shadow: none;
@@ -564,7 +565,7 @@ content: " ";
 }
 
 .wpic-setting-separator h3.wpic-black-white {
-    background:hsl(230 65% 55%);
+    background:#0f172b;
     color: #ffffff;
     font-weight: 400;
     padding-top: 14px;
@@ -935,17 +936,8 @@ height:50px;
   }
 }
 
-button.wphp-upgrade-pro {
-    padding: 10px 20px;
-    border-radius: 50px;
-}
 
-button.wphp-upgrade-pro a {
-    text-decoration: none;
-    font-size: 14px;
-    color:#fff;
-    font-weight: 500;
-}
+
 .slick-prev:before, .slick-next:before {
     color: #7d5ff4 !important;
 
@@ -955,27 +947,13 @@ button.wphp-upgrade-pro a {
     padding-top: 7px;
     padding-bottom: 16px;
 }
-.wphp-preminum {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 80%;
-    margin:0 auto; 
-}
-.wphp-preminum img {
-    width: 200px;
-}
+
+
 .slick-slide img {
     display: block;
     width: 500px;
 }
-button.wphp-upgrade-pro {
-    padding: 10px 20px;
-    border-radius: 50px;
-    border: 2px solid #6366F1;
-    background: #6366F1;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-}
+
 
 .clearfix:after,
 .container:after,
@@ -983,4 +961,96 @@ button.wphp-upgrade-pro {
 .wpic-row:after,
 .form-horizontal .wpic-group:after {
   clear: both;
+}
+
+/************* left side nav bar css ****/
+
+img.settings-img {
+    width: 20px;
+    margin-right: 10px;
+}
+.wphp-sec-container {
+    width: 28%;
+    background-color: #f5f4ed;
+    border-radius: 15px 0 0 15px;
+    border: 1px solid rgb(218, 218, 218);
+    padding: 0 10px;
+    border-right: none;
+}
+a#general {
+    background: #0f172b;
+    color: #ffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+svg.lucide.lucide-layout-grid.h-4.w-4 {
+    width: 17px;
+    margin: 0;
+    line-height: 0;
+}
+nav.nav-tab-wrapper.woo-nav-tab-wrapper {
+    display: grid;
+    border-bottom: 0px;
+}
+h3.wphp-setting-text {
+    text-transform: uppercase;
+    font-size: 18px;
+    font-weight: 500;
+}
+.nav-tab {
+    margin: 0px;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    color: #000000;
+    font-size: 16px;
+}
+
+.main_class {
+    display:flex;
+}
+
+span.wphp-pro {
+    border: 1px solid #fef3c6;
+    border-radius: 12px;
+    padding: 1px 11px;
+    background: #fef3c6;
+    color: #bb4d00;
+    margin-left: 11px;
+    font-size: 12px;
+    text-transform: uppercase;
+    float: right;
+}
+.wphp-cls-price-box {
+    background: #ffff;
+    border-radius: 8px;
+    padding: 16px 16px 25px 16px;
+    margin-top: 20px;
+}
+.wphp-cls-price-box h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+}
+.wphp-cls-price-box span {
+    background: #0f172b;
+    color: #fff !important;
+    width:100%;
+    padding:8px 47px;
+    border-radius:6px;
+    margin-top:15px;
+}
+.wphp-cls-price-box span a{
+    color: #fff !important;
+    text-decoration:none;
+    font-size:14px;
+    width:100%;
+}
+.wphp-cls-price-box p {
+    color: #000;
+    margin: 22px 0;
+    font-size: 13px;
 }

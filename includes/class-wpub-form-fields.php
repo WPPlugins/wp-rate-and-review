@@ -67,38 +67,61 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 		public function render($fields_markup) {
 			$form_output = '';
 			$img_logo = WCRR_IMAGES .'rate-and-revie-pro.png';
+			$genralsetting = WCRR_IMAGES .'genralsetting.png';
+			$tabler_star_filled = WCRR_IMAGES .'tabler_star-filled.png';
+			$f7_rectangle = WCRR_IMAGES .'f7_rectangle-grid-1x2-fill.png';
+			$ant = WCRR_IMAGES .'ant-design_form-outlined.png';
+			$mdi_filter = WCRR_IMAGES .'mdi_filter-outline.png';
+			$carbon_tag = WCRR_IMAGES .'carbon_tag.png';
+			$marketeq_cloud = WCRR_IMAGES .'marketeq_cloud.png';
+			$tdesign_notification = WCRR_IMAGES .'tdesign_notification.png';
+
 			if(empty($fields_markup)){
 				$form_output = 'Please add form field first!';
 				
-			}
-			$form_output .='<div class="wpic_plugin_setting">
+			}?>
+			<div class="wpic_plugin_setting">
 
 					<div class="wpic_setting_container">
-					<div class ="wphp-preminum">
-						<div>
-							<img src= "'.esc_url($img_logo).'" />
-						</div>
-						<div>
-							<button class ="wphp-upgrade-pro"> 
-								<a href ="https://rateandreviewpro.com/"> View Demo </a>
-							</button>
-							<button class ="wphp-upgrade-pro">
-								<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" rel="noopener noreferrer" >⚡ Upgrade to Pro</a>
-							 </button>
-						</div>											
-					 </div>
-					';
+								<h2>WP Rate and Review</h2>
+					 <div class ="main_class">
+					 <div class="wphp-sec-container">
+<nav class="nav-tab-wrapper woo-nav-tab-wrapper">
+			<h3 class="wphp-setting-text">Settings</h3>
+
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="general" class="nav-tab "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid h-4 w-4" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>General Settings </a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="review" class="nav-tab nav-tab-active"><img class="settings-img" src ="<?php echo $tabler_star_filled; ?>">Ratings Summary<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="reviewdesign" class="nav-tab "><img class="settings-img" src ="<?php echo $f7_rectangle; ?>">Review Layout<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="reviewform" class="nav-tab "><img class="settings-img" src ="<?php echo $ant; ?>">Review Form<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="ratingfilter" class="nav-tab "><img class="settings-img" src ="<?php echo $mdi_filter; ?>">Rating Filters<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="ratingsmeta" class="nav-tab "><img class="settings-img" src ="<?php echo $carbon_tag; ?>">Ratings Meta<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="customfield" class="nav-tab "><img class="settings-img" src ="<?php echo $marketeq_cloud; ?>">Custom Field<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Review Notification<span class="wphp-pro">Pro</span></a>	
+
+			<div class ="wphp-cls-price-box">
+					<h4>Unlock all features
+</h4>
+					<p>Get review forms, filters, and notifications with Pro.
+
+</p>
+<span><a href ="https://kninfotech.in/product/wp-rate-and-review-pro/">See Plans</a></span>
+			</div>	
+		</nav>
+		<h1 class="screen-reader-text">Ratings Summary</h1>
+		</div>
+		
+			<?php
 			$form_header = $this->get_form_header();
 			$form_html = $form_header . $fields_markup . $this->get_form_footer();
 			$form_output .= $form_html;
-
-			$form_output .='</div>
-			</div>';
-
 			$form_output = balanceTags( $form_output );
 			echo $form_output;
 
-			
+			?>
+				</div>
+			</div>
+			</div>
+			<?php 
 		}
 
 		/**
@@ -307,7 +330,7 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 
 			$element .= '<div class="wpic-group wpic-setting-separator">
 				<div class="wpic-row"> 
-					<div class="wpic-cd-12">
+					<div class="wpic-cd-12 jkdfklj">
 						<h3 class="wpic-black-white">'.$field['label'].'</h3>
 					</div>
 				</div>

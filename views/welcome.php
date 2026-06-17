@@ -11,7 +11,7 @@
     </div>
 
     <div class="wr-meta">
-      <span class="wr-version"><?php esc_html_e( 'Version 1.2.1', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
+      <span class="wr-version"><?php esc_html_e( 'Version 1.2.3', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
       <a href="<?php echo esc_url( 'https://rateandreviewpro.com/' ); ?>" target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-orange"><?php esc_html_e( '⚡ Upgrade to Pro', 'wp-rate-and-review' ); ?></a>
     </div>
   </div>
@@ -124,6 +124,6 @@
   </div>
 
   <div class="wr-footer">
-    <?php esc_html_e( 'WP Rate And Review v1.2.1 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
+    <?php esc_html_e( 'WP Rate And Review v1.2.3 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
   </div>
 </div>
