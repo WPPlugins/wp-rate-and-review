@@ -24,8 +24,8 @@ form#wcr_plugin_settting_save_form {
     float: right;
 }
 input#submit {
-    background: #0f172b;
-    border-color: #0f172b;
+    background: #FF0000;
+    border-color: #FF0000;
     color: #fff;
     text-decoration: none;
     text-shadow: none;
@@ -413,7 +413,7 @@ content: " ";
   background-color: #ccc;
 }
 .wpic_checkout_container input:checked~.wpic_checkmark {
-  background-color: hsl(230 65% 55%);
+  background-color: #1F6F5F;
   border: none;
 }
 .wpic_checkmark:after {
@@ -539,6 +539,7 @@ content: " ";
   color: #000000;
   font-size: 20px;
   font-weight: bold;
+  margin-left: 10px;
 
 }
 
@@ -565,7 +566,7 @@ content: " ";
 }
 
 .wpic-setting-separator h3.wpic-black-white {
-    background:#0f172b;
+    background:#1F6F5F;
     color: #ffffff;
     font-weight: 400;
     padding-top: 14px;
@@ -573,7 +574,7 @@ content: " ";
     font-size: 14px;
     font-weight: 600;
     text-transform: uppercase;
-    border-radius: 14px;
+    border-radius: 8px;
 }
 .upgrade-to-pro{
   padding:10px 20px;
@@ -814,12 +815,12 @@ height:50px;
 }
 
 .wr-btn-orange {
-  background: #f97316;
+  background: #FF0000;
   color: #fff;
 }
 
 .wr-btn-orange:hover {
-  background: #ea580c;
+  background: #FF0000;
 }
 
 .wr-stats {
@@ -851,7 +852,7 @@ height:50px;
 }
 
 .wr-tag {
-  background: #fb923c;
+  background: #FF0000;
   color: #fff;
   padding: 5px 10px;
   border-radius: 20px;
@@ -939,7 +940,7 @@ height:50px;
 
 
 .slick-prev:before, .slick-next:before {
-    color: #7d5ff4 !important;
+    color: #1F6F5F !important;
 
 }
 .wpic-group.form-row {
@@ -978,7 +979,7 @@ img.settings-img {
     border-right: none;
 }
 a#general {
-    background: #0f172b;
+    background: #1F6F5F;
     color: #ffff;
     border-radius: 8px;
     display: flex;
@@ -1011,13 +1012,12 @@ h3.wphp-setting-text {
 .main_class {
     display:flex;
 }
-
 span.wphp-pro {
     border: 1px solid #fef3c6;
     border-radius: 12px;
     padding: 1px 11px;
-    background: #fef3c6;
-    color: #bb4d00;
+    background: #1F6F5F;
+    color: #ffffff;
     margin-left: 11px;
     font-size: 12px;
     text-transform: uppercase;
@@ -1036,7 +1036,7 @@ span.wphp-pro {
     color: #000;
 }
 .wphp-cls-price-box span {
-    background: #0f172b;
+    background: #FF0000;
     color: #fff !important;
     width:100%;
     padding:8px 47px;

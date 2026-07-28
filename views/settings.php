@@ -9,8 +9,8 @@ $wp_enable_rate_review = (!empty($plugin_settings['wp_enable_rate_review'])) ?$p
 $wp_enable_rating_count = (!empty($plugin_settings['wp_enable_rating_count'])) ?$plugin_settings['wp_enable_rating_count']:''; 
 $wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_settings['wp_pbar_bg_color']:''; 
 $wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
-$wp_selected_template = (!empty($plugin_settings['review_template'])) ?$plugin_settings['review_template']:'singlecolor'; 
-$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:5; 
+$wp_selected_template = (!empty($plugin_settings['review_template'])) ?$plugin_settings['review_template']:1; 
+$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:15; 
 
 $form_fields .= $plugin_settings_form->wpub_wp_group(
     array(
@@ -311,6 +311,7 @@ $form_fields .= $plugin_settings_form->wpub_wp_hidden_input(
 $form_fields .= $plugin_settings_form->wpub_wp_hidden_input(
     array(
         'name'          => "review_template",
+        'id'            => "review_template",
         'value'         => $wp_selected_template,
     )
 );

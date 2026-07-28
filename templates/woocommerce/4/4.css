@@ -11,10 +11,10 @@
 }
 
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
 }
 
 .average_rating_wrapper{
@@ -58,7 +58,7 @@
 }
 
 .rating_icon {
-    font-size: initial;
+    fill: #F13E93;
 }
 
 .fill_progress_bar {
@@ -74,19 +74,10 @@
     font-size: large;
     font-weight: 800;
 }
-#div12 {
-height: 26px;
-align-items: center;
-display: flex;
-justify-content: center;
-font-size: medium;
-font-weight: 800;
-padding-top: 3px;
-}
+
 .prd_ratings {
-    color: #fb760b;
-    font-size: 11px;
-    font-weight: 500;
+    color: #F13E93;
+    font-size: 13px;
 }
 .temp4userspace{
 	letter-spacing: 10px;
@@ -151,13 +142,13 @@ font-size: initial;
 .div231 {
 height: 15px;
 width: 80%;
-background-color: red;
+background-color: #F13E93;
 }
 
 .div232 {
 height: 15px;
 width: 40%;
-background-color: red;
+background-color: #F13E93;
 }
 
 .div233 {
@@ -182,18 +173,16 @@ background-color: red;
 }
 
 .div214 {
-background-color: #e3dede;
+background-color: #D9D9D9;
 height: 15px;
-width: 220px;
-
+width: 300px;
 font-size: 12px;
 text-align: center;
 position: relative;
 }
 
 #div1 {
-    height: 66px;
-    width: 300px;
+    width: 350px;
     margin-bottom: 4px;
     display: flex;
     flex-direction: column;
@@ -204,11 +193,10 @@ position: relative;
 }
 
 .div01 {
-	height: 25px;
 	width: 300px;
 	text-align: center;
-	font-size: x-large;
-	font-weight: 800;
+	font-size: 25px;
+	font-weight: 700;
 }
 
 .div02 {
@@ -218,8 +206,6 @@ position: relative;
 
 }
 .div03 {
-    height: 25px;
-    width: 300px;
     text-align: center;
     font-weight: 700;
     font-size: 16px;
@@ -229,7 +215,7 @@ position: relative;
 }
 
 #span {
-	z-index: 99999;
+	z-index: 99;
 	position: absolute;
 	top: 0;
 	color: #000;

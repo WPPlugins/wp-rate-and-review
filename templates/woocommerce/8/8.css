@@ -45,7 +45,8 @@
 .div231 {
 	height: 15px;
 	width: 80%;
-	background-color: #95e789;
+	background-color: #FF0B55;
+	border-radius: 10px;
 }
 
 .div232 {
@@ -76,14 +77,14 @@
 }
 
 .div214 {
-	background-color: #e3dede;
+	background-color: #D9D9D9;
 	margin-top: 6px;
 	height: 15px;
-	width: 220px;
-	
+	width: 300px;
 	font-size: smaller;
 	text-align: center;
 	position: relative;
+	border-radius: 10px;
 }
 
 #div1 {
@@ -135,7 +136,7 @@
 }
 
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
 }
 
 .average_rating_wrapper{
@@ -167,10 +168,10 @@
     font-weight: 800;
 }
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 11px;
 }
 
 .rating_number {
@@ -179,7 +180,7 @@
 }
 
 .rating_icon {
-    color: #ff6000;
+    fill: #FF0B55;
     font-size: initial;
 }
 .fill_progress_bar {
@@ -204,8 +205,27 @@
 	letter-spacing: 10px;
 }
 .prd_ratings {
-    color: #000;
+    fill: #FF0B55;
     font-size: 11px;
     font-weight: 500;
     margin-right: 4px;
+}
+@media (max-width: 480px) {
+.progressbar_wrapper {
+    width: 324px;
+}
+.rating{
+	display: block;
+}
+.div02 {
+    width: 360px;
+}
+.div01 {
+    width: 360px;
+    text-align: center;
+}
+#div1 {
+    width: 360px;
+    text-align: center;
+}
 }

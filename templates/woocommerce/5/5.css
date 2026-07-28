@@ -11,10 +11,10 @@
 }
 
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
     display: flex;
     flex-direction: column;
-    gap:5px;
+    gap:13px;
 }
 
 .average_rating_wrapper{
@@ -53,8 +53,8 @@
 }
 
 .rating_number {
-    font-size: large;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 500;
     padding-top: 1px;
 }
 
@@ -81,11 +81,14 @@
 }
 .rating {
 	margin-bottom: 20px;
-	width: 300px;
+	width: 350px;
 	display: flex;
 	flex-direction: column;
+    align-items: center;
 }
-
+.div01 {
+    margin-bottom: 10px;
+}
 #div2 {
 	height: 120px;
 	width: 300px;
@@ -107,7 +110,7 @@
     width: 24px;
     text-align: center;
     font-size: 14px;
-    background-color: #da4400;
+    background-color: #FF0000;
     font-weight: 500;
 }
 
@@ -154,7 +157,7 @@
 .div214 {
     background-color: #2b2828;
     height: 20px;
-    width: 220px;
+    width: 300px;
     font-size: smaller;
     text-align: center;
     position: relative;
@@ -186,11 +189,19 @@
 }
 
 .div214 #st1 {
-	fill: #da4400;
+	fill: #FF0000;
 	font-size: 12px;
 }
 
 .div214 #st2 {
 	fill: #fff;
 	font-size: 12px;
+}
+@media (max-width: 480px) {
+.rating {
+    width: 316px;
+}
+.progressbar_wrapper {
+    width: 298px;
+}
 }

@@ -8,10 +8,10 @@
     width: 200px;
 }
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 15px;
 }
 .average_rating_wrapper{
     height: 50px;
@@ -20,17 +20,16 @@
     justify-content: center;
 }
 .total_rating_reviews {
-    height: 66px;
     width: 200px;
     display: flex;
     justify-content: center;
-    font-size: medium;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 700;
 }
 .average_rating{
     margin-block-start: auto;
-    font-size: larger;
-    font-weight: 800;
+    font-size: 30px;
+    font-weight: 700;
 }
 
 .average_rating_icon {
@@ -43,29 +42,41 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    gap:8px;
 }
 
 .rating_number {
     height: 13px;
-    font-size: large;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .rating_icon {
-    color: blue;
+    fill: #ff3131;
     font-size: initial;
 }
 
 .fill_progress_bar {
     height: 13px;
-    background-color: blue;
+    background-color:#ff3131;
+    border-radius: 10px;
 }
 
 .background_progress_bar {
-    background-color: #e3dede;
+    background-color: #D9D9D9;
     margin-top: 6px;
     height: 13px;
-    width: 220px;
-    font-size: large;
-    font-weight: 800;
+    width: 300px;
+    border-radius: 10px;
+}
+@media (max-width: 480px) {
+.rating_wrapper {
+    display: block;
+}
+.progressbar_wrapper {
+    width: 333px;
+}
+.total_rating_reviews {
+    height: 32px;
+}
 }

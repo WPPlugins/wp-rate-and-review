@@ -30,6 +30,7 @@ jQuery(document).on('click','.wpic-template-items .wpic-cd-4',function(){
 		var tempname = jQuery(this).data('tempname');
 
 		var data = {ajax_handler:'wcrr_update_template_name',nonce:wcrr_ajax_obj.nonce,action:'wcrr_ajax_call',tempname:tempname};
+		
 		jQuery.ajax({
 			url:wcrr_ajax_obj.ajax_url,
 			method:'POST',

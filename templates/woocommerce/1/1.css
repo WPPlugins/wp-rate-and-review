@@ -9,10 +9,10 @@
 }
 
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 12px;
 }
 .average_rating_wrapper{
     width: 200px;
@@ -22,21 +22,20 @@
 }
 
 .total_rating_reviews {
-    height: 66px;
     width: 200px;
     display: flex;
     justify-content: center;
-    font-size: medium;
-    font-weight: 800;
+    font-size: 17px;
+    font-weight: 700;
 }
 
 .average_rating{
-    font-size: larger;
-    font-weight: 800;
+    font-size: 30px;
+    font-weight: 700;
 }
 
-.average_rating_icon {
-    color: #0000ff;
+.average_rating_icon svg{
+    fill: #0000ff;
     font-size: 32px;
     font-weight: 800;
 }
@@ -45,9 +44,10 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    gap:10px;
 }
 .rating_number {
-    font-size: large;
+    font-size: 16px;
     font-weight: 500;
 }
 
@@ -61,9 +61,20 @@
     background-color: #0000ff;
 }
 .background_progress_bar {
-    background-color: #e3dede;
+    background-color: #D9D9D9;
     height: 13px;
-    width: 220px;
+    width: 300px;
     font-size: large;
     font-weight: 800;
+}
+@media (max-width: 480px) {
+.rating_wrapper {
+    display: block;
+}
+.progressbar_wrapper {
+    width: 333px;
+}
+.total_rating_reviews {
+    height: 32px;
+}
 }

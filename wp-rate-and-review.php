@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.2.3
+ * Version: 1.2.4
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Text Domain: wp-rate-and-review
@@ -31,7 +31,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * Current plugin version
 		 * @var $version
 		 */
-		public  $version = '1.2.3';
+		public  $version = '1.2.4';
 
 		/**
 		 * Instance of plugin
@@ -237,13 +237,11 @@ if (!class_exists('WCRR_Rate_Review')) {
 			wp_enqueue_style('wpic-allfontawesome-css', plugin_dir_url(__FILE__) . 'assets/css/all.min.css');
 			wp_enqueue_style('wpic-frontend-css', plugin_dir_url(__FILE__) . 'assets/css/wpic-frontend.css');
 			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
-		$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 'singlecolor'; 
+			$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 1; 
 
 			
-			if ($review_template==$review_template) {
-								wp_enqueue_style('wpic-frontend-csss', plugin_dir_url(__FILE__).'templates/woocommerce/'.$review_template.'/'.$review_template.'.css');
-
-							
+			if ($review_template == $review_template) {
+				wp_enqueue_style('wpic-frontend-csss', plugin_dir_url(__FILE__).'templates/woocommerce/'.$review_template.'/'.$review_template.'.css');	
 			}
 
 
@@ -266,7 +264,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 			$wp_average_star_background_color = (!empty($plugin_settings['wp_average_star_background_color'])) ? $plugin_settings['wp_average_star_background_color'] : '';
 			$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ? $plugin_settings['wp_progress_bar_height'] : '';
 
-			$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 'singlecolor';
+			$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 1;
 			$custom_css = "";
 
 			if ($review_template == 1) {
@@ -284,7 +282,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 				
 
 				$custom_css .= "	.temp1progress4{background-color:" . $wp_pbar_fill_color4 . " !important;}";
-				$custom_css .= "	.temp1star4{fill:" . $wp_pbar_fill_color4 . "  !important;}";
+				$custom_css .= "	.temp1star4{fill:" . $wp_star_fill_color4 . "  !important;}";
 				
 				 
 				 $custom_css .= "	.temp1progress3{background-color:" . $wp_pbar_fill_color3 . " !important;}";
@@ -299,7 +297,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 				 $custom_css .= "	.temp1star1{fill:" . $wp_pbar_fill_color1 . "  !important;}";
 			}
 
-						if ($review_template == 2) {
+				if ($review_template == 2) {
 
 			
 
@@ -580,7 +578,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 			$wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ? $plugin_settings['wp_pbar_bg_color'] : '';
 			$wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ? $plugin_settings['wp_pbar_fill_color'] : '';
 			$wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ? $plugin_settings['wp_progress_bar_height'] : 5;
-			$selected_tempalte = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 'singlecolor';
+			$selected_tempalte = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 1;
 			$total_review_count = $product->get_review_count();
 			$rating_count = $product->get_rating_count();
 			$average      = $product->get_average_rating();
@@ -666,8 +664,6 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 		function wcrr_prepare_review_markup($product_id)
 		{
-
-
 					$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
 
 					if (empty($plugin_settings['wp_enable_rate_review']))
@@ -722,7 +718,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 																																				<?php
 													for ($j = 1; $j<=5; $j++) {
 													?>
-															<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#ff3131">
+															<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#48A111">
 																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
 																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
 																</g> 
@@ -815,7 +811,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 												<div class="rating_summary_wrapper">
 													<div class="average_rating_wrapper">
 														<div class="average_rating"><?php echo $average; ?></div>
-														<div class="average_rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px" fill="#ad16ff">
+														<div class="average_rating_icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px" width="20px">
 																<g> <path fill="none" d="M0 0h24v24H0z"></path> 
 																	<path d="M12 17l-5.878 3.59 1.598-6.7-5.23-4.48 6.865-.55L12 2.5l2.645 6.36 6.866.55-5.231 4.48 1.598 6.7z"></path>
 																</g> 
@@ -976,10 +972,12 @@ if (!class_exists('WCRR_Rate_Review')) {
 												<div class="progressbar_wrapper">
 													<?php
 													for ($i = 5; $i >= 1; $i--) {
-														$no_of_ratings_for_star = $this->wcrr_get_number_ratings($i, $product_id);
+														$nos_of_ratings_for_star = $this->wcrr_get_number_ratings($i, $product_id);
 
-														$width = round(($no_of_ratings_for_star / $rating_count) * 10);
-														$new_widthtem6=$width  * 10;
+														$width = round(($nos_of_ratings_for_star / $rating_count) * 5);
+														 $new_widthtem6 = ($nos_of_ratings_for_star / $rating_count) * 100;
+
+
 													?>
 														<div class="rating_progressbar">
 															<div class="div212"><?php echo $i; ?></div>
@@ -989,8 +987,9 @@ if (!class_exists('WCRR_Rate_Review')) {
 																</g> 
 															</svg></div>
 															<div class="div214 temp6background_progress_bar">
-																<div class="div231 temp6background_progress_bar_height temp6progress<?php echo $i; ?>" style="width:<?php echo $new_widthtem6; ?>%"><?php echo $width; ?></div>
+																<div class="div231 temp6background_progress_bar_height temp6progress<?php echo $i; ?>" style="width:<?php echo $new_widthtem6; ?>%"></div>
 															</div>
+															<div class="div212"><?php echo $nos_of_ratings_for_star; ?></div>
 														</div>
 
 													<?php

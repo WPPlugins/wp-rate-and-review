@@ -91,7 +91,7 @@ class WCRR_Admin_Menu
 					wp_localize_script( 'wpic-admin-js', 'wcrr_ajax_obj', array(
 						'ajax_url' => admin_url('admin-ajax.php'),
 						'nonce'=> wp_create_nonce('wcrr_nonce_value'),
-						'active_template'=>isset($plugin_settings['review_template']) ? $plugin_settings['review_template'] :'singlecolor'				
+						'active_template'=>isset($plugin_settings['review_template']) ? $plugin_settings['review_template'] :1				
 					));
 
 			} 

@@ -1,9 +1,9 @@
 === WP Rate And Review ===
 Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
-Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
+Tags: woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 6.2
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 Requires PHP: 7.4
 Tested up to: 7.0
 License: GPLv2 or later
@@ -107,6 +107,10 @@ Found a bug or something not working as expected? Please report it to us so we c
 
 
 == Changelog ==
+
+= 1.2.4 =
+* Settings save issue fixed.
+* WooCommerce compatibility fixed.
 
 = 1.2.3 =
 * Settings page UI updated.

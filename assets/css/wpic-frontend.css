@@ -51,15 +51,6 @@ font-weight: 800;
     justify-content: center;
 }
 
-#div12 {
-    height: 66px;
-    width: 200px;
-    display: flex;
-    justify-content: center;
-    font-size: medium;
-    font-weight: 800;
-}
-
 #div111 {
     margin-block-start: auto;
     font-size: larger;

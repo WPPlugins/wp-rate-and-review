@@ -11,7 +11,7 @@
 }
 
 .progressbar_wrapper {
-    width: 300px;
+    width: 350px;
 }
 .average_rating_wrapper{
     height: 50px;
@@ -45,6 +45,7 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin-top:3px;
 }
 
 .rating_number {
@@ -77,12 +78,13 @@
     color: black !important;
 }
 .rating {
-    
-     margin-bottom: 30px;
-     width: 310px;
-     display: flex;
-     flex-direction: column;
- }
+    margin-bottom: 30px;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
 
  #div1 {
      height: 87px;
@@ -141,8 +143,8 @@
     color: #0A0E27;
 }
 
- .div213 {
-     color: #009688;
+ .div213 svg{
+     fill: #EC6530;
      font-size: smaller;
      position: relative;
  }
@@ -151,7 +153,7 @@
      height: 10px;
      border-radius: 50px;
      width: 60%;
-     background-color: yellow;
+     background-color: #FE4F2D;
      position: relative;
      right: 2px;
 
@@ -161,7 +163,7 @@
      height: 10px;
      border-radius: 5px;
      width: 40%;
-     background-color: yellow;
+     background-color: rgb(99, 99, 9);
      position: relative;
      right: 2px;
 
@@ -178,11 +180,11 @@
  }
 
  .div214 {
-     background-color: #bdbdbd;
+     background-color: #D9D9D9;
      margin-top: 6px;
      height: 10px;
      border-radius: 50px;
-     width: 220px;
+     width: 300px;
      font-size: large;
      font-weight: 800;
  }
@@ -207,8 +209,9 @@
      height: 15px;
      width: 310px;
      text-align: center;
-     font-size: xx-small;
-     color: #009688;
+     font-size: 12px;
+     color: #EC6530;
+     margin:5px 0px 5px 0px;
  }
 
 .div1d {
