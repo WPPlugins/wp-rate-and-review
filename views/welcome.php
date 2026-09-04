@@ -31,6 +31,10 @@
         <li><?php esc_html_e( 'Smart Review Summary Popup', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Like & Dislike Review Voting', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Advanced Filter for reviews', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Review Image Slider', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Modern Review Layouts', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Advanced Filters', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Fast Performance', 'wp-rate-and-review' ); ?></li>
       </ul>
     </div>
 

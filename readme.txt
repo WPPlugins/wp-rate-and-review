@@ -1,29 +1,35 @@
-=== WP Rate And Review ===
+=== WP Rate and Review – Photo Reviews with Image Upload ===
 Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
-Tags: woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
+Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 6.2
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 Requires PHP: 7.4
-Tested up to: 7.0
+Tested up to: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
+Best Review Image plugin for WooCommerce, show summary and progressbar with image listing of product review.
 
 == Description ==
 
-WP Rate And Review enhances your WooCommerce product pages by displaying attractive and customizable rating and review summaries. It provides a modern and professional way to showcase customer feedback with visually engaging progress bars and detailed rating statistics.
+WP Rate And Review is a powerful WooCommerce review solution designed to transform your product pages into engaging, trustworthy, and professional review experiences. Showcase customer ratings, detailed review statistics, and visual feedback in beautiful, customizable layouts.
 
-The plugin gives you full control over design components directly from the settings panel, allowing you to customize how ratings and reviews appear on your product detail pages.
+With the Customer Image Upload feature, shoppers can upload real product images along with their reviews. Visual reviews make customer feedback more authentic and help potential buyers understand the real-world product experience before making a purchase.
+
+The plugin includes beautiful review templates, customizable rating progress bars, detailed rating breakdowns, and image-based reviews, giving you everything you need to present customer feedback professionally.
+
+You get complete control over your review design directly from the settings panel. Customize colors, progress bars, rating displays, review layouts, and customer-uploaded images to match your WooCommerce store's branding.
 
 **View Demo:** **[Review Grid Listing](https://rateandreviewpro.com/product/aurora-pro-wireless-headphones/#tab-reviews)**
 **More About Pro:** **[WP Rate And Review Pro Details](https://rateandreviewpro.com/)** | **Where To Buy:** **[Buy Pro Version](https://kninfotech.in/product/wp-rate-and-review-pro/)**
 
 Whether you want to highlight average ratings, show rating distribution, or display review summaries anywhere on your website, WP Rate And Review gives you complete control over how customer feedback is presented.
 
-==🗝️ Key Features ==
+== 🗝️ Key Features ==
  
 ✅  Beautiful rating summary with progress bars.
+✅  Customer Image Upload with Reviews.
 ✅  Enable or disable the rating progress bar feature.
 ✅  Show rating distribution for each star level (1–5 stars).
 ✅  Display complete rating and review summary with different template.
@@ -33,8 +39,8 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 ✅  Use shortcode [wp_rate_review product_id="product_ID"] to display rating and review summary anywhere on pages or posts.
 
 ### 🚀 UPGRADE TO PRO VERSION
-** [Upgrade To Pro](https://rateandreviewpro.com/pricing/) and unlock all premium features and support! 
-`
+**[Upgrade To Pro](https://rateandreviewpro.com/pricing/) and unlock all premium features and support!**
+
 ✅ Multiple Beautiful Templates
 ✅ Image & Video Uploads with Reviews
 ✅ Smart Review Summary Popup
@@ -46,8 +52,6 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 ✅ Access to All Advanced Features
 ✅ Regular Updates with New Features
 ✅ Premium Customer Support
-
-`
 
 ### 🔥 MAIN FEATURES
 *   Quick and easy installation & activation.
@@ -66,12 +70,12 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 
 
 ### 🔥 PERFECT FOR 
-- ** WooCommerce Stores
-- ** Fashion & Apparel Shops
-- ** Electronics Stores
-- ** Beauty & Cosmetics Brands
-- ** Furniture & Home Decor Stores
-- ** Any business that relies on customer reviews and social proof
+*   **WooCommerce Stores**
+*   **Fashion & Apparel Shops**
+*   **Electronics Stores**
+*   **Beauty & Cosmetics Brands**
+*   **Furniture & Home Decor Stores**
+*   **Any business that relies on customer reviews and social proof**
 
 ### 🎉 NEW SUMMARY TEMPLATE AND FEATURE REQUESTS
 We value customer feedback and continuously improve our plugin. If you have ideas for new features or require custom integrations, please submit your request through our contact form.
@@ -80,17 +84,15 @@ We value customer feedback and continuously improve our plugin. If you have idea
 Found a bug or something not working as expected? Please report it to us so we can resolve it quickly in the next release.
 
 ### 🎦 VIDEO TUTORIALS FOR SETUP
--   🎦 [How to Configure Plugin      ](https://youtu.be/L3a9IPK1EQI?si=gsTxBLneJqK3cHUj)
--   🎦 [How it Works on Frontend     ](https://youtu.be/6TK1hWyBdL0?si=MGLXP4RvxmMD720Z)
+-   🎦 [How to Configure Plugin](https://youtu.be/L3a9IPK1EQI?si=gsTxBLneJqK3cHUj)
+-   🎦 [How it Works on Frontend](https://youtu.be/6TK1hWyBdL0?si=MGLXP4RvxmMD720Z)
 
 
-<h3>Connect Us</h3>
+### Connect Us
 
-<ul>
-<li><a href="https://www.facebook.com/share/1EGKd7JmX2/" rel="nofollow">Facebook Page</a></li>
-<li><a href="https://www.youtube.com/@kninfotechin" rel="nofollow">Youtube Channel</a></li>
-<li><a href="https://rateandreviewpro.com/contact-us/" rel="nofollow">Support</a></li>
-</ul>
+*   [Facebook Page](https://www.facebook.com/share/1EGKd7JmX2/)
+*   [Youtube Channel](https://www.youtube.com/@kninfotechin)
+*   [Support](https://rateandreviewpro.com/contact-us/)
  
 == Installation ==
    
@@ -107,6 +109,10 @@ Found a bug or something not working as expected? Please report it to us so we c
 
 
 == Changelog ==
+
+= 1.2.5 =
+* Features -  Review Image enabled.
+* Fixes    -     WooCommerce compatibility fixed.
 
 = 1.2.4 =
 * Settings save issue fixed.

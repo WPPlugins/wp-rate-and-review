@@ -1,13 +1,16 @@
 <?php
 /**
  * Plugin Name: WP Rate And Review
- * Description: A WooCommerce Add-on which provides complete feature to show your rating and review with progressbar.
- * Version: 1.2.4
+ * Description: A powerful WooCommerce add-on that lets you display product ratings and reviews with customizable progress bars, rating breakdowns, and customer's review image uploads. Enhance your product reviews and build customer trust with a modern, engaging review display.
+ * Version: 1.2.5
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
- * Text Domain: wp-rate-and-review
+ * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
+ * Requires at least: 6.5
  * WC tested up to: 9.7.1
  * WC requires at least: 3.0
+ * Text Domain: wp-rate-and-review
  * @package wp-rate-and-review
  */
 if (!defined('ABSPATH')) {
@@ -31,7 +34,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * Current plugin version
 		 * @var $version
 		 */
-		public  $version = '1.2.4';
+		public  $version = '1.2.5';
 
 		/**
 		 * Instance of plugin
@@ -164,6 +167,13 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 			add_action('wp_ajax_nopriv_wcrr_ajax_call', array($this, 'wcrr_ajax_call'));
 			add_action('wp_ajax_wcrr_ajax_call', array($this, 'wcrr_ajax_call'));
+
+			// Plugin row meta links (Documentation, Support, FAQ, Review) need to
+			// be registered unconditionally, since the Plugins list page is an
+			// admin screen and would never reach this hook if it were gated
+			// behind !is_admin().
+			add_filter('plugin_row_meta', array($this, 'wcrr_plugin_row_meta'), 10, 2);
+
 			// Check admin
 			if (!is_admin()) {
 				$this->wcrr_frontend_hook();
@@ -205,8 +215,251 @@ if (!class_exists('WCRR_Rate_Review')) {
 
 			// Register new order actions on my-account's orders listing 
 			add_filter('woocommerce_my_account_my_orders_actions', array($this, 'wcrr_show_review_actions'), 10, 2);
+			// Add file uploader to WooCommerce review form
+			add_action( 'comment_form_logged_in_after',array($this, 'wcrr_review_image_uploader'),10, 1);
+			add_action( 'comment_form_after_fields',array($this, 'wcrr_review_image_uploader'),10,1 );
+			add_action( 'wp_footer',array($this, 'wcrr_review_form_script'),10,1 );
+			add_action( 'comment_post',array($this, 'wcrr_save_review_image'), 10, 3 );
+			add_action( 'woocommerce_review_after_comment_text',array($this, 'wcrr_display_review_image'), 10, 3 );
 		}
 
+
+
+		function wcrr_plugin_row_meta( $plugin_meta, $plugin_file ) {
+
+			if ( plugin_basename( __FILE__ ) !== $plugin_file ) {
+				return $plugin_meta;
+			}
+
+			$plugin_meta[] = '<a href="https://rateandreviewpro.com/docs/" target="_blank">
+				Documentation
+			</a>';
+
+			$plugin_meta[] = '<a href="https://rateandreviewpro.com/rate-and-review-pro-support/" target="_blank">
+				Support
+			</a>';
+
+
+			return $plugin_meta;
+		}
+		function wcrr_review_image_uploader() {
+
+			if ( ! is_product() ) {
+				return;
+			}
+			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
+			$wp_image_upload = (!empty($plugin_settings['wp_image_upload'])) ? $plugin_settings['wp_image_upload'] :'no'; 
+			if($wp_image_upload == 'yes'){
+			?>
+
+			<p class="comment-form-review-file">
+
+				<label for="review_file">
+					Upload Image <span class="optional">(optional)</span>
+				</label>
+
+				<input
+					type="file"
+					name="review_file"
+					id="review_file"
+					accept="image/jpeg,image/png,image/webp"
+				/>
+
+				<label for="review_file" class="review-upload-button">
+					<?php esc_html_e('Choose Image','wp-rate-and-review');?>
+				</label>
+
+				<div id="review-image-preview">
+					<img src="" alt="Image preview">
+					<button type="button" id="remove-review-image">×</button>
+				</div>
+
+			</p>
+
+			<?php
+			}
+		}
+
+
+		/* =========================================================
+		* 2. MAKE REVIEW FORM MULTIPART
+		* ========================================================= */
+
+
+		function wcrr_review_form_script() {
+
+			if ( ! is_product() ) {
+				return;
+			}
+			?>
+
+		
+
+			<script>
+			document.addEventListener('DOMContentLoaded', function () {
+
+				const form = document.querySelector('#commentform');
+				const input = document.querySelector('#review_file');
+				const preview = document.querySelector('#review-image-preview');
+				const previewImg = preview ? preview.querySelector('img') : null;
+				const removeBtn = document.querySelector('#remove-review-image');
+
+				if (form) {
+					form.setAttribute('enctype', 'multipart/form-data');
+				}
+
+				if (!input) {
+					return;
+				}
+
+				input.addEventListener('change', function () {
+
+					if (!this.files || !this.files[0]) {
+						return;
+					}
+
+					const file = this.files[0];
+
+					if (!file.type.match('image.*')) {
+						alert('Please select an image.');
+						this.value = '';
+						return;
+					}
+
+					const reader = new FileReader();
+
+					reader.onload = function (e) {
+
+						previewImg.src = e.target.result;
+						preview.style.display = 'block';
+
+					};
+
+					reader.readAsDataURL(file);
+
+				});
+
+				if (removeBtn) {
+
+					removeBtn.addEventListener('click', function () {
+
+						input.value = '';
+						previewImg.src = '';
+						preview.style.display = 'none';
+
+					});
+
+				}
+
+			});
+			</script>
+
+			<?php
+		}
+
+
+		/* =========================================================
+		* 3. SAVE IMAGE WITH REVIEW
+		* ========================================================= */
+
+
+		function wcrr_save_review_image( $comment_id, $comment_approved, $commentdata ) {
+
+			if ( empty( $_FILES['review_file']['name'] ) ) {
+				return;
+			}
+
+			$post_id = isset( $commentdata['comment_post_ID'] )
+				? absint( $commentdata['comment_post_ID'] )
+				: 0;
+
+			if ( ! $post_id || 'product' !== get_post_type( $post_id ) ) {
+				return;
+			}
+
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+
+
+			$file = $_FILES['review_file'];
+
+			// Only allow images
+			$allowed_types = array(
+				'image/jpeg',
+				'image/png',
+				'image/webp'
+			);
+
+			if ( ! in_array( $file['type'], $allowed_types, true ) ) {
+				return;
+			}
+
+			// Upload image
+			$upload = wp_handle_upload(
+				$file,
+				array(
+					'test_form' => false,
+					'mimes'     => array(
+						'jpg|jpeg|jpe' => 'image/jpeg',
+						'png'          => 'image/png',
+						'webp'         => 'image/webp',
+					),
+				)
+			);
+
+			if ( isset( $upload['error'] ) ) {
+				return;
+			}
+
+			if ( empty( $upload['url'] ) ) {
+				return;
+			}
+
+			// Save image URL in review comment meta
+			update_comment_meta(
+				$comment_id,
+				'_review_image',
+				esc_url_raw( $upload['url'] )
+			);
+		}
+
+
+		/* =========================================================
+		* 4. SHOW IMAGE BELOW REVIEW
+		* ========================================================= */
+
+
+
+		function wcrr_display_review_image( $comment ) {
+
+			$image_url = get_comment_meta(
+				$comment->comment_ID,
+				'_review_image',
+				true
+			);
+
+			if ( empty( $image_url ) ) {
+				return;
+			}
+
+			?>
+
+			<div class="custom-review-image">
+
+				<a
+					href="<?php echo esc_url( $image_url ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<img
+						src="<?php echo esc_url( $image_url ); ?>"
+						alt="Customer review image"
+						loading="lazy"
+					>
+				</a>
+
+			</div>
+		<?php
+		}
 
 		/**
 		 * Register new order action button
@@ -502,7 +755,24 @@ if (!class_exists('WCRR_Rate_Review')) {
 		}
 
 
+  	// 	public function wcrr_product_review_comment_form_design_frontend($comment_form)
+  	// 	{
 
+	//    // global $post;
+	//     // $additional_fields = $this->find_correct_fields_for_products($post->ID);
+	//     // $image_upload =  get_option('image_upload');
+	//     // $title_option = get_option('title_option');
+	//     // $wp_post_reviews_image = get_option('wp_post_reviews_image');
+	    
+	//     // $custom_fields_rating = get_option('custom_fields_rating');
+	//     // $custom_fields_rating = $custom_fields_rating ? $custom_fields_rating : array();
+
+	//     // $wp_title_name = get_option('wp_title_name');
+	//     // $wp_title_name = $wp_title_name ? $wp_title_name : 'Title';
+
+	//     include WCRR_TEMPLATES . 'wcrr_woocommerce_review_form.php';
+	//     return $comment_form;
+  	// 	}
 
 
 

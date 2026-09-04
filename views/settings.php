@@ -11,6 +11,7 @@ $wp_pbar_bg_color = (!empty($plugin_settings['wp_pbar_bg_color'])) ?$plugin_sett
 $wp_pbar_fill_color = (!empty($plugin_settings['wp_pbar_fill_color'])) ?$plugin_settings['wp_pbar_fill_color']:''; 
 $wp_selected_template = (!empty($plugin_settings['review_template'])) ?$plugin_settings['review_template']:1; 
 $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:15; 
+$wp_image_upload = (!empty($plugin_settings['wp_image_upload'])) ?$plugin_settings['wp_image_upload']:'no'; 
 
 $form_fields .= $plugin_settings_form->wpub_wp_group(
     array(
@@ -165,6 +166,13 @@ $form_fields .= $plugin_settings_form->wpub_wp_text_input(
     )
 );
 
+$form_fields .= $plugin_settings_form->wpub_wp_checkbox(
+    array(
+        'name' => 'wp_image_upload',
+        'label'=>'Enable Review Image Upload',
+        'value' =>$wp_image_upload,
+    )
+);
 
 $form_fields .= $plugin_settings_form->wpub_wp_group(
     array(

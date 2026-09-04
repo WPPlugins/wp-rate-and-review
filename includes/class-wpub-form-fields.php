@@ -89,12 +89,12 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 			<h3 class="wphp-setting-text">Settings</h3>
 
 			<a href ="#" id="general" class="nav-tab "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid h-4 w-4" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>General Settings </a>
-			<a href="https://rateandreviewpro.com/customer-review-plugin/" target="_blank" id="review" class="nav-tab nav-tab-active"><img class="settings-img" src ="<?php echo $tabler_star_filled; ?>">Ratings Summary<span class="wphp-pro">Pro</span></a>
-			<a href="https://rateandreviewpro.com/photo-review-plugin/" target="_blank" id="reviewdesign" class="nav-tab "><img class="settings-img" src ="<?php echo $f7_rectangle; ?>">Review Layout<span class="wphp-pro">Pro</span></a>
-			<a href="https://rateandreviewpro.com/product-review-plugin-wordpress/" target="_blank" id="reviewform" class="nav-tab "><img class="settings-img" src ="<?php echo $ant; ?>">Review Form<span class="wphp-pro">Pro</span></a>
-			<a href="https://rateandreviewpro.com/reviews-for-grocery-stores/" target="_blank" id="ratingfilter" class="nav-tab "><img class="settings-img" src ="<?php echo $mdi_filter; ?>">Rating Filters<span class="wphp-pro">Pro</span></a>
-			<a href="https://rateandreviewpro.com/woocommerce-review-plugin/" target="_blank" id="ratingsmeta" class="nav-tab "><img class="settings-img" src ="<?php echo $carbon_tag; ?>">Ratings Meta<span class="wphp-pro">Pro</span></a>
-			<a href="https://rateandreviewpro.com/wordpress-review-plugin/" target="_blank" id="customfield" class="nav-tab "><img class="settings-img" src ="<?php echo $marketeq_cloud; ?>">Custom Field<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="review" class="nav-tab nav-tab-active"><img class="settings-img" src ="<?php echo $tabler_star_filled; ?>">Ratings Summary<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reviewdesign" class="nav-tab "><img class="settings-img" src ="<?php echo $f7_rectangle; ?>">Review Layout<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reviewform" class="nav-tab "><img class="settings-img" src ="<?php echo $ant; ?>">Review Form<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="ratingfilter" class="nav-tab "><img class="settings-img" src ="<?php echo $mdi_filter; ?>">Rating Filters<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="ratingsmeta" class="nav-tab "><img class="settings-img" src ="<?php echo $carbon_tag; ?>">Ratings Meta<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="customfield" class="nav-tab "><img class="settings-img" src ="<?php echo $marketeq_cloud; ?>">Custom Field<span class="wphp-pro">Pro</span></a>
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Review Notification<span class="wphp-pro">Pro</span></a>	
 
 			<div class ="wphp-cls-price-box">
@@ -103,7 +103,7 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 					<p>Get review forms, filters, and notifications with Pro.
 
 </p>
-<span><a href ="https://kninfotech.in/product/wp-rate-and-review-pro/"  target="_blank">See Plans</a></span>
+<a href="https://rateandreviewpro.com/" target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-orange"><img draggable="false" role="img" class="emoji" alt="⚡" src="https://s.w.org/images/core/emoji/17.0.2/svg/26a1.svg"> Upgrade to Pro</a>
 			</div>	
 		</nav>
 		<h1 class="screen-reader-text">Ratings Summary</h1>

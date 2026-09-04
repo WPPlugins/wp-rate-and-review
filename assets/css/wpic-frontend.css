@@ -132,3 +132,91 @@ font-weight: 800;
     font-size: large;
     font-weight: 500;
 }
+
+        .comment-form-review-file {
+            margin: 20px 0;
+        }
+
+        .comment-form-review-file > label:first-child {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .comment-form-review-file .optional {
+            color: #777;
+            font-weight: 400;
+        }
+
+        #review_file {
+            display: none !important;
+        }
+
+        .review-upload-button {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .review-upload-button:hover {
+            background: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        #review-image-preview {
+            display: none;
+            position: relative;
+            width: 120px;
+            margin-top: 15px;
+        }
+
+        #review-image-preview img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        #remove-review-image {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 25px;
+            height: 25px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #222;
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 25px;
+        }
+
+        /* Review image */
+        .custom-review-image {
+            margin-top: 12px;
+        }
+
+        .custom-review-image img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: block;
+            margin-bottom: 10px ;
+        }
+
