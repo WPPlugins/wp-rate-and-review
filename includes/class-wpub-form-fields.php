@@ -94,6 +94,7 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reviewform" class="nav-tab "><img class="settings-img" src ="<?php echo $ant; ?>">Review Form<span class="wphp-pro">Pro</span></a>
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="ratingfilter" class="nav-tab "><img class="settings-img" src ="<?php echo $mdi_filter; ?>">Rating Filters<span class="wphp-pro">Pro</span></a>
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="ratingsmeta" class="nav-tab "><img class="settings-img" src ="<?php echo $carbon_tag; ?>">Ratings Meta<span class="wphp-pro">Pro</span></a>
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="ratingsmeta" class="nav-tab "><img class="settings-img" src ="<?php echo $carbon_tag; ?>">Emoji Review<span class="wphp-pro">Pro</span></a>			
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="customfield" class="nav-tab "><img class="settings-img" src ="<?php echo $marketeq_cloud; ?>">Custom Field<span class="wphp-pro">Pro</span></a>
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Review Notification<span class="wphp-pro">Pro</span></a>	
 

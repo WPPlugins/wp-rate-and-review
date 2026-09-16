@@ -11,7 +11,7 @@
     </div>
 
     <div class="wr-meta">
-      <span class="wr-version"><?php esc_html_e( 'Version 1.2.3', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
+      <span class="wr-version"><?php esc_html_e( 'Version 1.2.5', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
       <a href="<?php echo esc_url( 'https://rateandreviewpro.com/' ); ?>" target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-orange"><?php esc_html_e( '⚡ Upgrade to Pro', 'wp-rate-and-review' ); ?></a>
     </div>
   </div>
@@ -30,6 +30,7 @@
         <li><?php esc_html_e( 'Image & Video Uploads', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Smart Review Summary Popup', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Like & Dislike Review Voting', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Emoji Review – Express Your Feelings with Reactions', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Advanced Filter for reviews', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Review Image Slider', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Modern Review Layouts', 'wp-rate-and-review' ); ?></li>
@@ -67,7 +68,12 @@
           <td>✔</td>
         </tr>
         <tr>
-          <td><?php esc_html_e( 'Image & Video Uploads', 'wp-rate-and-review' ); ?></td>
+          <td><?php esc_html_e( 'Image Uploads', 'wp-rate-and-review' ); ?></td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Video Uploads', 'wp-rate-and-review' ); ?></td>
           <td>✖</td>
           <td>✔</td>
         </tr>
@@ -78,6 +84,12 @@
         </tr>
         <tr>
           <td><?php esc_html_e( 'Like & Dislike Review Voting 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td><?php esc_html_e( 'Emoji Review – Express Your Feelings with Reactions
+ 🔒', 'wp-rate-and-review' ); ?></td>
           <td>✖</td>
           <td>✔</td>
         </tr>
@@ -128,6 +140,6 @@
   </div>
 
   <div class="wr-footer">
-    <?php esc_html_e( 'WP Rate And Review v1.2.3 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
+    <?php esc_html_e( 'WP Rate And Review v1.2.6 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
   </div>
 </div>

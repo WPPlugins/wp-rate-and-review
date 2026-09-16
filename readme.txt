@@ -1,9 +1,9 @@
-=== WP Rate and Review – Photo Reviews with Image Upload ===
+=== WP Rate and Review – Collect Reviews with Images ===
 Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 6.2
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 Requires PHP: 7.4
 Tested up to: 7.1
 License: GPLv2 or later
@@ -29,7 +29,7 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 == 🗝️ Key Features ==
  
 ✅  Beautiful rating summary with progress bars.
-✅  Customer Image Upload with Reviews.
+✅  Customer can upload image with review.
 ✅  Enable or disable the rating progress bar feature.
 ✅  Show rating distribution for each star level (1–5 stars).
 ✅  Display complete rating and review summary with different template.
@@ -45,6 +45,7 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 ✅ Image & Video Uploads with Reviews
 ✅ Smart Review Summary Popup
 ✅ Like & Dislike Review Voting System
+✅ Emoji Review – Express Your Feelings with Reactions
 ✅ Custom Review Fields
 ✅ Image Slider & Gallery Popup
 ✅ Advanced Review Filters
@@ -109,6 +110,10 @@ Found a bug or something not working as expected? Please report it to us so we c
 
 
 == Changelog ==
+
+
+= 1.2.5 =
+* Fixes    -   WooCommerce compatibility fixed.
 
 = 1.2.5 =
 * Features -  Review Image enabled.
