@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A powerful WooCommerce add-on that lets you display product ratings and reviews with customizable progress bars, rating breakdowns, and customer's review image uploads. Enhance your product reviews and build customer trust with a modern, engaging review display.
- * Version: 1.2.6
+ * Version: 1.2.7
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Requires PHP: 7.4
@@ -34,7 +34,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * Current plugin version
 		 * @var $version
 		 */
-		public  $version = '1.2.6';
+		public  $version = '1.2.7';
 
 		/**
 		 * Instance of plugin

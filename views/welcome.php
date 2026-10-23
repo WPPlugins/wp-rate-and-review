@@ -11,7 +11,7 @@
     </div>
 
     <div class="wr-meta">
-      <span class="wr-version"><?php esc_html_e( 'Version 1.2.5', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
+      <span class="wr-version"><?php esc_html_e( 'Version 1.2.7', 'wp-rate-and-review' ); ?> <span class="wr-dot"></span> <?php esc_html_e( 'Active', 'wp-rate-and-review' ); ?></span>
       <a href="<?php echo esc_url( 'https://rateandreviewpro.com/' ); ?>" target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-orange"><?php esc_html_e( '⚡ Upgrade to Pro', 'wp-rate-and-review' ); ?></a>
     </div>
   </div>
@@ -36,6 +36,9 @@
         <li><?php esc_html_e( 'Modern Review Layouts', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Advanced Filters', 'wp-rate-and-review' ); ?></li>
         <li><?php esc_html_e( 'Fast Performance', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Multiple Language Support', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Elementor Widget Integration', 'wp-rate-and-review' ); ?></li>
+        <li><?php esc_html_e( 'Divi Module Integration ', 'wp-rate-and-review' ); ?></li>
       </ul>
     </div>
 
@@ -118,6 +121,24 @@
           <td>✖</td>
           <td>✔</td>
         </tr>
+        <tr>
+        <td><?php esc_html_e( 'Translate Rate And Review Pro Plugin Content into 10 Languages
+ 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+                <tr>
+        <td><?php esc_html_e( 'Elementor Widget Integration
+ 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
+                        <tr>
+        <td><?php esc_html_e( 'Divi Module Integration
+ 🔒', 'wp-rate-and-review' ); ?></td>
+          <td>✖</td>
+          <td>✔</td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -140,6 +161,6 @@
   </div>
 
   <div class="wr-footer">
-    <?php esc_html_e( 'WP Rate And Review v1.2.6 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
+    <?php esc_html_e( 'WP Rate And Review v1.2.7 · Made with ❤️ for WooCommerce stores', 'wp-rate-and-review' ); ?>
   </div>
 </div>

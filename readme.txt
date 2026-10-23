@@ -3,7 +3,7 @@ Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 6.2
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 Requires PHP: 7.4
 Tested up to: 7.1
 License: GPLv2 or later
@@ -53,6 +53,9 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 ✅ Access to All Advanced Features
 ✅ Regular Updates with New Features
 ✅ Premium Customer Support
+✅ Multiple Language Support
+✅ Elementor Widget Integration
+✅ Divi Module Integration
 
 ### 🔥 MAIN FEATURES
 *   Quick and easy installation & activation.
@@ -112,8 +115,8 @@ Found a bug or something not working as expected? Please report it to us so we c
 == Changelog ==
 
 
-= 1.2.5 =
-* Fixes    -   WooCommerce compatibility fixed.
+= 1.2.6 =
+* Fixes    -  WooCommerce compatibility fixed.
 
 = 1.2.5 =
 * Features -  Review Image enabled.
