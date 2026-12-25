@@ -13,6 +13,8 @@ $wp_selected_template = (!empty($plugin_settings['review_template'])) ?$plugin_s
 $wp_progress_bar_height = (!empty($plugin_settings['wp_progress_bar_height'])) ?$plugin_settings['wp_progress_bar_height']:15; 
 $wp_image_upload = (!empty($plugin_settings['wp_image_upload'])) ?$plugin_settings['wp_image_upload']:'no'; 
 
+$wp_review_slider = (!empty($plugin_settings['wp_review_slider'])) ?$plugin_settings['wp_review_slider']:'no'; 
+
 $form_fields .= $plugin_settings_form->wpub_wp_group(
     array(
         'label'         =>  esc_html__( 'General Settings', 'wp-rate-and-review' ),
@@ -173,7 +175,13 @@ $form_fields .= $plugin_settings_form->wpub_wp_checkbox(
         'value' =>$wp_image_upload,
     )
 );
-
+$form_fields .= $plugin_settings_form->wpub_wp_checkbox(
+    array(
+        'name' => 'wp_review_slider',
+        'label'=>'Enable Manual Review Slider ',
+        'value' =>$wp_review_slider,
+    )
+);
 $form_fields .= $plugin_settings_form->wpub_wp_group(
     array(
         'label'         =>  esc_html__( 'Single Color Template', 'wp-rate-and-review' ),

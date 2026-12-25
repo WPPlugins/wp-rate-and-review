@@ -5,7 +5,12 @@
   border-radius: 6px;
   color: #333;
 }
-
+td.tick-pro {
+    color: #008300;
+}
+td.tick-free {
+    color: #f10000;
+}
 .wpic_setting_container {
   max-width: 100%;
   margin: 10px 0px;
@@ -15,10 +20,63 @@ form#wcr_plugin_settting_save_form {
     margin-top: 10px;
     background: white;
     padding: 30px;
-    width: 78%;
+    width: 75%;
     margin:0 auto;
-    border-radius: 0px 12px 12px 0px ;
+    border-radius: 12px ;
     border: 1px solid rgb(218, 218, 218);
+}
+.wcrr-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 5px 24px;
+}
+.wcrr-brand-icon {
+    width: 42px;
+    height: 42px;
+    background: #207765;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 23px;
+}
+.wcrr-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.wcrr-page-header p {
+    margin: 0;
+    color: #7b8783;
+    font-size: 13px;
+}
+.wcrr-version {
+    background: #e8f4ee;
+    color: #207765;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.wcrr-page-header h1 {
+    font-size: 23px;
+    margin: 0 0 6px;
+    color: #202b27;
+}
+.wcrr-brand strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+}
+.wcrr-brand span {
+    display: block;
+    color: #7b8783;
+    font-size: 10px;
+    margin-top: 4px;
+    letter-spacing: 1px;
 }
 .submit-button-plugin {
     float: right;
@@ -173,9 +231,10 @@ width: 75%;
     display: inline-block;
     max-width: 100%;
     margin-bottom: 5px;
-    font-size: 14px;
-    font-weight: 600;
-    color: hsl(224 30% 15%);
+    color: #47534e;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
 }
 .slick-list.draggable {
     border: 1px solid #eee;
@@ -362,6 +421,7 @@ content: " ";
   float: left !important;
 
 }
+
 .hide {
   display: none !important;
 }
@@ -967,8 +1027,8 @@ img.settings-img {
 }
 .wphp-sec-container {
     width: 28%;
-    background-color: #f5f4ed;
-    border-radius: 15px 0 0 15px;
+    background-color: #ffffff;
+    border-radius: 15px;
     border: 1px solid rgb(218, 218, 218);
     padding: 0 10px;
     border-right: none;
@@ -1000,18 +1060,30 @@ h3.wphp-setting-text {
     background: transparent;
     border: none;
     padding: 10px;
-    color: #000000;
-    font-size: 14px;
+    color: #47534e;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+.wcrr-card-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #e8eeeb;
+}
+.wcrr-card-header h2 {
+    font-size: 15px;
+    margin: 0 0 5px;
+    color: #25352e;
 }
 
 .main_class {
     display:flex;
+    gap:20px;
 }
 span.wphp-pro {
     border: 1px solid #fef3c6;
     border-radius: 12px;
     padding: 1px 11px;
-    background: #1F6F5F;
+    background: #f04444;
     color: #ffffff;
     margin-left: 11px;
     font-size: 12px;

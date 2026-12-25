@@ -3,7 +3,7 @@ Contributors: krishna121
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GDLQNGJQRU4Q4
 Tags: woocommerce, woocommerce rating, woocommerce review, woocommerce rating progress bar, rating progress bar
 Requires at least: 6.2
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 Requires PHP: 7.4
 Tested up to: 7.1
 License: GPLv2 or later
@@ -35,6 +35,7 @@ Whether you want to highlight average ratings, show rating distribution, or disp
 ✅  Display complete rating and review summary with different template.
 ✅  Show total number of submitted reviews.
 ✅  Show total number of submitted ratings.
+✅  Review show in Slider
 ✅  Customize progress bar colors to match your brand.
 ✅  Use shortcode [wp_rate_review product_id="product_ID"] to display rating and review summary anywhere on pages or posts.
 
@@ -114,6 +115,11 @@ Found a bug or something not working as expected? Please report it to us so we c
 
 == Changelog ==
 
+= 1.2.8 =
+* Fixes    - Improve WooCommerce review template.
+
+= 1.2.7 =
+* Fixes    - Review show in slider.
 
 = 1.2.6 =
 * Fixes    -  WooCommerce compatibility fixed.

@@ -11,7 +11,123 @@
 .progressbar_wrapper {
     width: 300px;
 }
+div#reviews .review {
+    background: #ffffff !important;
+    border: 1px solid #e5e6ef !important;
+    border-radius: 18px;
+    padding: 25px !important;
+    box-shadow: 0 5px 20px rgba(30, 35, 80, .04);
+    transition: .25s;
+}
+div#review_form_wrapper {
+    color: #000 !IMPORTANT;
+    background: #ffffff;
+    border: 1px solid #e6e7f0;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 30px rgba(30, 35, 80, .05);
+}
+textarea#comment {
+    width: 100%;
+    border: 1px solid #e2e7ee;
+    background: #fbfcfe;
+    border-radius: 10px;
+    padding: 13px 14px;
+    outline: none;
+    font-size: 14px;
+    color: #111827;
+    transition: .2s;
+}
+.wcrr_average_review_rating {
+    display: grid;
+    grid-template-columns: 220px 1fr 240px;
+    gap: 35px;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #e6e7f0;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 30px rgba(30, 35, 80, .05);
+}
+.woocommerce-Reviews .description p {
+    font-size: 16px;
+}
 
+/* Review slider */
+
+.wcrr-review-slider {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.wcrr-review-slider > li.review {
+    display: none;
+}
+
+/* Navigation */
+
+.wcrr-slider-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.wcrr-slider-navigation button {
+    padding: 10px 22px;
+    border: 1px solid #ddd;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.wcrr-slider-navigation button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.wcrr-slider-navigation button:hover:not(:disabled) {
+    background: #444;
+}
+
+.comment-text {
+    padding: 0 !important;
+    border: none !important;
+}
+div#reviews .review .avatar{
+    margin-top:21px !important;
+    margin-left:21px !important;
+}
+.woocommerce-Reviews .commentlist {
+    position: relative;
+    overflow: hidden;
+}
+
+/* .woocommerce-Reviews .commentlist > li.review {
+    display: none;
+    animation: reviewSlide 0.5s ease;
+} */
+
+.woocommerce-Reviews .commentlist > li.review.active {
+    display: block;
+}
+
+@keyframes reviewSlide {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 .total_rating_reviews {
     height: 66px;
     width: 200px;

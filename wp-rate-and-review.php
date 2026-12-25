@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rate And Review
  * Description: A powerful WooCommerce add-on that lets you display product ratings and reviews with customizable progress bars, rating breakdowns, and customer's review image uploads. Enhance your product reviews and build customer trust with a modern, engaging review display.
- * Version: 1.2.7
+ * Version: 1.2.8
  * Author: K.Kumar
  * Author URI: https://profiles.wordpress.org/krishna121/
  * Requires PHP: 7.4
@@ -34,7 +34,7 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 * Current plugin version
 		 * @var $version
 		 */
-		public  $version = '1.2.7';
+		public  $version = '1.2.8';
 
 		/**
 		 * Instance of plugin
@@ -485,11 +485,24 @@ if (!class_exists('WCRR_Rate_Review')) {
 		 */
 		function wcrr_load_css_js()
 		{
+			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
 
 			wp_enqueue_style('wpic-wcprogressbar-css', plugin_dir_url(__FILE__) . 'assets/css/wphp-progressbar.css');
 			wp_enqueue_style('wpic-allfontawesome-css', plugin_dir_url(__FILE__) . 'assets/css/all.min.css');
 			wp_enqueue_style('wpic-frontend-css', plugin_dir_url(__FILE__) . 'assets/css/wpic-frontend.css');
-			$plugin_settings = maybe_unserialize(get_option('wcr_options_group'));
+			wp_enqueue_script('wpic-frontend-js', plugin_dir_url(__FILE__) . 'assets/js/wpic-frontend.js');
+			$wp_review_slider = !empty($plugin_settings['wp_review_slider'])? $plugin_settings['wp_review_slider']: 'no';
+			wp_localize_script(
+				'wpic-frontend-js',
+				'wcrr_frontend_obj',
+				array(
+					'ajax_url' => admin_url('admin-ajax.php'),
+					'nonce' => wp_create_nonce('wcrr_nonce_value'),
+					'active_template_slider' => $wp_review_slider
+				)
+			);
+
+
 			$review_template = (!empty($plugin_settings['review_template'])) ? $plugin_settings['review_template'] : 1; 
 
 			

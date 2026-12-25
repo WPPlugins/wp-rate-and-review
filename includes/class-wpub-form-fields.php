@@ -86,6 +86,14 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 					 <div class ="main_class">
 					 <div class="wphp-sec-container">
 <nav class="nav-tab-wrapper woo-nav-tab-wrapper">
+
+		<div class="wcrr-brand">
+						<div class="wcrr-brand-icon">★</div>
+						<div>
+							<strong>Rate &amp; Review</strong>
+							<span>FREE VERSION</span>
+						</div>
+					</div>
 			<h3 class="wphp-setting-text">Settings</h3>
 
 			<a href ="#" id="general" class="nav-tab "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid h-4 w-4" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>General Settings </a>
@@ -97,6 +105,9 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="ratingsmeta" class="nav-tab "><img class="settings-img" src ="<?php echo $carbon_tag; ?>">Emoji Review<span class="wphp-pro">Pro</span></a>			
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="customfield" class="nav-tab "><img class="settings-img" src ="<?php echo $marketeq_cloud; ?>">Custom Field<span class="wphp-pro">Pro</span></a>
 			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Review Notification<span class="wphp-pro">Pro</span></a>	
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Multiple Language Support<span class="wphp-pro">Pro</span></a>	
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Elementor Widget Integration<span class="wphp-pro">Pro</span></a>	
+			<a href="https://kninfotech.in/product/wp-rate-and-review-pro/" target="_blank" id="reminder" class="nav-tab "><img class="settings-img" src ="<?php echo $tdesign_notification; ?>">Divi Module Integration<span class="wphp-pro">Pro</span></a>	
 
 			<div class ="wphp-cls-price-box">
 					<h4>Unlock all features
@@ -328,7 +339,8 @@ if ( ! class_exists( 'WPUB_Form_Fields' ) ) {
 			$field['label']          = isset( $field['label'] ) ? $field['label'] : '';
 			$element = '';
 
-			$element .= '<div class="wpic-group wpic-setting-separator">
+			$element .= '
+			<div class="wpic-group wpic-setting-separator">
 				<div class="wpic-row"> 
 					<div class="wpic-cd-12 jkdfklj">
 						<h3 class="wpic-black-white">'.$field['label'].'</h3>

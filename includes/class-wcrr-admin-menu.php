@@ -86,8 +86,8 @@ class WCRR_Admin_Menu
 					wp_enqueue_style( 'select2-min-css', WCRR_CSS.'/select2.min.css');
 					wp_enqueue_script( 'select2-min-js', WCRR_JS.'/select2.min.js');
 					wp_enqueue_script( 'silk-min-js', WCRR_JS.'/slick.min.js');
+			
 					wp_enqueue_script( 'wpic-admin-js', WCRR_JS.'/wpic-admin.js',array( 'wp-color-picker' ), rand(10,100), true);
-
 					wp_localize_script( 'wpic-admin-js', 'wcrr_ajax_obj', array(
 						'ajax_url' => admin_url('admin-ajax.php'),
 						'nonce'=> wp_create_nonce('wcrr_nonce_value'),
